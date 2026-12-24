@@ -3,13 +3,12 @@ import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 
 import { PageHero } from "@/components/site/Bits";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
-import { QuotationBuilder } from "@/components/site/QuotationBuilder";
 import { Reveal } from "@/components/site/Reveal";
 import { contact, whatsappUrl } from "@/config/site";
 
 const title = "Contact NyotaOne — Start your project";
 const description =
-  "Generate an instant quotation for a basic three-page website with a global or Uganda domain, or get a draft for custom website and business email projects.";
+  "Contact NyotaOne about your website or professional business email project. Send an enquiry, chat on WhatsApp or reach us by email.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -40,18 +39,14 @@ function Contact() {
             Have something ambitious in mind? <em>Let's build it.</em>
           </>
         }
-        intro="Get your starter quotation in a few clicks. No message or call needed — or tell us more using the enquiry form below."
+        intro="Tell us what you have in mind, or reach us directly on WhatsApp or email."
       />
-
-      <QuotationBuilder />
 
       <section className="bg-background pt-16">
         <div className="shell grid gap-8 pb-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10 lg:pb-28">
           <div className="-mx-2 rounded-[2rem] bg-card p-6 shadow-lift sm:mx-0 sm:p-10 lg:rounded-[2.5rem] lg:p-14">
             <h2 className="display text-4xl sm:text-5xl">Project enquiry</h2>
-            <p className="mt-3 text-muted-foreground">
-              Fields marked optional can be left empty.
-            </p>
+            <p className="mt-3 text-muted-foreground">Fields marked optional can be left empty.</p>
             <div className="mt-9">
               <EnquiryForm />
             </div>

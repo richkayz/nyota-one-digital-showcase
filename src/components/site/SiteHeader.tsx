@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Home, Images, Info, LayoutGrid, Send } from "lucide-react";
+import { ArrowUpRight, Home, Images, Info, LayoutGrid, Send, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ const navItems = [
   { to: "/what-we-do", label: "What We Do", short: "Services", icon: LayoutGrid },
   { to: "/our-work", label: "Our Work", short: "Work", icon: Images },
   { to: "/about", label: "About", short: "About", icon: Info },
+  { to: "/pricing", label: "Pricing", short: "Pricing", icon: Sparkles },
   { to: "/contact", label: "Contact", short: "Contact", icon: Send },
 ] as const;
 
@@ -46,7 +47,7 @@ export function SiteHeader() {
                     <Link
                       to={item.to}
                       activeOptions={{ exact: true }}
-                      className="block rounded-full px-4.5 py-2 text-sm font-semibold text-muted-foreground transition-colors duration-300 hover:text-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
+                      className="block rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors duration-300 hover:text-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
                     >
                       {item.label}
                     </Link>
@@ -56,7 +57,7 @@ export function SiteHeader() {
             </nav>
 
             <Button asChild className="h-11 px-4.5 sm:px-5">
-              <Link to="/contact" hash="quotation">
+              <Link to="/pricing">
                 Get a Quote
                 <ArrowUpRight className="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
               </Link>
@@ -70,7 +71,7 @@ export function SiteHeader() {
         aria-label="Mobile"
         className="dark pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden"
       >
-        <ul className="pointer-events-auto mx-auto grid max-w-md grid-cols-5 gap-1 rounded-full border border-border bg-background/95 p-1.5 text-foreground shadow-lift backdrop-blur-md">
+        <ul className="pointer-events-auto mx-auto grid max-w-lg grid-cols-6 gap-1 rounded-full border border-border bg-background/95 p-1.5 text-foreground shadow-lift backdrop-blur-md">
           {navItems.map((item) => (
             <li key={item.to}>
               <Link

@@ -10,6 +10,7 @@ describe("Prices shown are only the ones the owner confirmed", () => {
     "A visitor choosing a %s domain sees the UGX 120,000 basic starter price",
     (domain) => {
       render(<QuotationBuilder />);
+      fireEvent.click(screen.getByRole("button", { name: "Continue" }));
       fireEvent.click(screen.getByRole("radio", { name: domain }));
       fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
       const quotation = screen.getByRole("region", { name: "Your quotation" });
@@ -25,6 +26,7 @@ describe("Prices shown are only the ones the owner confirmed", () => {
 
   it("A visitor choosing a Uganda domain sees UGX 250,000 including the domain, not UGX 270,000", () => {
     render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     fireEvent.click(screen.getByRole("radio", { name: "Uganda domain" }));
     fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
     const quotation = screen.getByRole("region", { name: "Your quotation" });
@@ -39,6 +41,7 @@ describe("Prices shown are only the ones the owner confirmed", () => {
 
   it("A visitor returning from a custom website to the basic starter has no advanced features in their starter quotation", () => {
     render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     fireEvent.click(screen.getByRole("radio", { name: "Custom website" }));
     fireEvent.click(screen.getByRole("radio", { name: "6+ pages" }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Online payments" }));
@@ -53,6 +56,7 @@ describe("Prices shown are only the ones the owner confirmed", () => {
 
   it("A visitor selecting website extras sees only the confirmed starting price and no invented payable total", () => {
     render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
     fireEvent.click(screen.getByRole("radio", { name: "Custom website" }));
     fireEvent.click(screen.getByRole("radio", { name: "6+ pages" }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Online payments" }));

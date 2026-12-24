@@ -172,9 +172,7 @@ export function PricingSection() {
             intro="A simple annual website package with design included free. Custom projects receive their own quotation before any work begins."
           />
           <Reveal delay={120} className="mt-9">
-            <ArrowButton to="/contact" hash="quotation">
-              Get an Instant Quote
-            </ArrowButton>
+            <ArrowButton to="/pricing">Get an Instant Quote</ArrowButton>
           </Reveal>
         </div>
 
