@@ -66,7 +66,11 @@ function HeroStage() {
 
 export function Hero() {
   const facts = [
-    { label: "Websites from", value: formatUgx(pricing.websites) },
+    {
+      label: "Annual website package from",
+      value: formatUgx(pricing.websites),
+      billingLabel: pricing.websites.billingLabel,
+    },
     { label: "Business email from", value: formatUgx(pricing.email) },
   ].filter((fact) => fact.value);
 
@@ -113,6 +117,9 @@ export function Hero() {
                     <dd className="display mt-1 text-2xl whitespace-nowrap sm:text-3xl">
                       {fact.value}
                     </dd>
+                    {"billingLabel" in fact && fact.billingLabel && (
+                      <dd className="mt-1 text-xs font-semibold text-brand">{fact.billingLabel}</dd>
+                    )}
                   </div>
                 ))}
               </dl>

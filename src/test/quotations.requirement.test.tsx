@@ -5,20 +5,47 @@ import { QuotationBuilder } from "@/components/site/QuotationBuilder";
 
 const generate = () =>
   fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
-const result = () => screen.getByRole("region", { name: "Your quotation draft" });
+const result = () => screen.getByRole("region", { name: "Your quotation" });
 
 describe("Visitors can create a detailed quotation from a few selections without contacting NyotaOne", () => {
+  it("A visitor gets a yearly starter package with free design and the same subscription every year", () => {
+    render(<QuotationBuilder />);
+    generate();
+    expect(result()).toHaveTextContent("One year of domain registration");
+    expect(result()).toHaveTextContent("Website design included free");
+    expect(result()).toHaveTextContent("Same subscription every year");
+    expect(result()).toHaveTextContent("per year");
+    expect(result()).not.toHaveTextContent("Exact total unavailable");
+    expect(
+      within(result()).getByRole("link", { name: "Proceed with this quotation" }),
+    ).toBeInTheDocument();
+  });
+
+  it("A visitor can proceed with the Uganda-domain starter quotation and its correct total on WhatsApp", () => {
+    render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("radio", { name: "Uganda domain" }));
+    generate();
+    const href =
+      within(result())
+        .getByRole("link", { name: "Proceed with this quotation" })
+        .getAttribute("href") ?? "";
+    const message = new URL(href).searchParams.get("text");
+    expect(message).toContain("Annual subscription total: UGX 250,000 per year");
+    expect(message).toContain("Same subscription every year");
+    expect(message).toContain("One year of domain registration");
+    expect(message).toContain("Uganda domain");
+    expect(message).not.toContain("Exact total unavailable");
+  });
+
   it("A visitor selecting the standard website sees all confirmed package inclusions", () => {
     render(<QuotationBuilder />);
     generate();
     expect(result()).toHaveTextContent("3 pages: Home, Contact, About");
     expect(result()).toHaveTextContent("Domain name");
     expect(result()).toHaveTextContent("One custom email address");
-    expect(result()).toHaveTextContent("Confirmed package price");
+    expect(result()).toHaveTextContent("Annual subscription total");
     expect(result()).toHaveTextContent("UGX 120,000");
-    expect(result()).toHaveTextContent(
-      "Registration period and renewal prices are awaiting confirmation",
-    );
+    expect(result()).toHaveTextContent("same package price applies every year");
     expect(result()).toHaveTextContent("WhatsApp contact");
     expect(result()).toHaveTextContent("no advanced features");
     expect(screen.queryByRole("checkbox", { name: "Online payments" })).not.toBeInTheDocument();
@@ -50,9 +77,9 @@ describe("Visitors can create a detailed quotation from a few selections without
     render(<QuotationBuilder />);
     generate();
     fireEvent.click(screen.getByRole("radio", { name: "Uganda domain" }));
-    expect(screen.queryByRole("region", { name: "Your quotation draft" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Your quotation" })).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("link", { name: "Continue with this scope" }),
+      screen.queryByRole("link", { name: "Proceed with this quotation" }),
     ).not.toBeInTheDocument();
     generate();
     expect(result()).toHaveTextContent("Uganda domain");
@@ -79,6 +106,6 @@ describe("Visitors can create a detailed quotation from a few selections without
       within(result()).getByRole("link", { name: "Continue by email" }).getAttribute("href") ?? "";
     expect(href).toContain("mailto:support@nyotaone.com?");
     expect(decodeURIComponent(href)).toContain("Basic online presence");
-    expect(decodeURIComponent(href)).toContain("Exact total unavailable");
+    expect(decodeURIComponent(href)).toContain("Annual subscription total: UGX 120,000 per year");
   });
 });

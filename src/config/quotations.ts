@@ -15,9 +15,14 @@ export const quotationOptions = {
 
 export const websitePackage = {
   pages: "3 pages: Home, Contact, About",
-  inclusions: ["One custom email address", "WhatsApp contact", "Basic online presence — no advanced features"],
+  inclusions: [
+    "Website design included free",
+    "One year of domain registration",
+    "One custom email address",
+    "WhatsApp contact",
+    "Basic online presence — no advanced features",
+  ],
   ugandaStarterUgx: 250_000,
-  ugandaDomainUgx: 150_000,
-  pendingTerms:
-    "Registration period and renewal prices are awaiting confirmation. Exact payable quotations remain unavailable until these terms are set.",
+  terms:
+    "This is an annual package subscription. The same package price applies every year, with website design included free. Domain registration is included within the package, not billed as a separate renewal charge.",
 };

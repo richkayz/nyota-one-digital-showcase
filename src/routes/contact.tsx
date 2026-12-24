@@ -9,7 +9,7 @@ import { contact, whatsappUrl } from "@/config/site";
 
 const title = "Contact NyotaOne — Start your project";
 const description =
-  "Generate an instant starting-price quotation for your website or business email project, or contact NyotaOne with a project enquiry.";
+  "Generate an instant quotation for a basic three-page website with a global or Uganda domain, or get a draft for custom website and business email projects.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -40,7 +40,7 @@ function Contact() {
             Have something ambitious in mind? <em>Let's build it.</em>
           </>
         }
-        intro="Get a quotation estimate in a few clicks. No message or call needed — or tell us more using the enquiry form below."
+        intro="Get your starter quotation in a few clicks. No message or call needed — or tell us more using the enquiry form below."
       />
 
       <QuotationBuilder />

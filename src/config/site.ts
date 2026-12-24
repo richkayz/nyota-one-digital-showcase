@@ -10,13 +10,16 @@ export type Price = {
   usd: number | null;
   /** What the starting price covers. */
   note: string;
+  /** Billing period only when explicitly confirmed by the owner. */
+  billingLabel?: string;
 };
 
 export const pricing: { websites: Price; email: Price } = {
   websites: {
     ugx: 120_000,
     usd: null,
-    note: "Basic Home, Contact and About pages, WhatsApp contact, a .com, .org or .info domain and one custom email address. With a Uganda domain: UGX 250,000. No advanced features included.",
+    billingLabel: "per year",
+    note: "Annual starter package: website design included free, Home, Contact and About pages, WhatsApp contact, a .com, .org or .info domain and one custom email address. UGX 120,000 every year, or UGX 250,000 every year with a Uganda domain. No advanced features included.",
   },
   email: {
     ugx: 100_000,

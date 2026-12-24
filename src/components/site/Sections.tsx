@@ -141,6 +141,9 @@ export function PriceTag({ price }: { price: Price }) {
     <div>
       <p className="eyebrow text-muted-foreground">{main ? "Starting from" : "Starting price"}</p>
       <p className="display mt-2 text-5xl whitespace-nowrap sm:text-6xl">{main ?? "On request"}</p>
+      {main && price.billingLabel && (
+        <p className="mt-2 text-sm font-semibold text-brand">{price.billingLabel}</p>
+      )}
       {ugx && usd && <p className="mt-3 text-lg text-muted-foreground">or from {usd}</p>}
       <p className="mt-3 leading-relaxed text-muted-foreground">
         {main ? price.note : "Tell us what you need and we'll send a quotation for your project."}
@@ -166,10 +169,12 @@ export function PricingSection() {
                 Clear from <em>the start.</em>
               </>
             }
-            intro="Starting prices, not fixed packages. Your final price depends on your project and is confirmed in a quotation before any work begins."
+            intro="A simple annual website package with design included free. Custom projects receive their own quotation before any work begins."
           />
           <Reveal delay={120} className="mt-9">
-            <ArrowButton to="/contact" hash="quotation">Get an Instant Quote</ArrowButton>
+            <ArrowButton to="/contact" hash="quotation">
+              Get an Instant Quote
+            </ArrowButton>
           </Reveal>
         </div>
 
@@ -195,6 +200,11 @@ export function PricingSection() {
                         {amount ?? "On request"}
                       </p>
                     </div>
+                    {amount && row.price.billingLabel && (
+                      <p className="mt-2 text-sm font-semibold text-brand">
+                        {row.price.billingLabel}
+                      </p>
+                    )}
                     {amount && <p className="mt-3 text-muted-foreground">{row.price.note}</p>}
                   </div>
                 </Reveal>
