@@ -32,9 +32,7 @@ export function SiteHeader() {
         <div
           className={cn(
             "border-b transition-[background-color,border-color] duration-500",
-            scrolled
-              ? "border-border bg-background/95 backdrop-blur-lg"
-              : "border-border bg-background/95",
+            scrolled ? "border-border bg-background/95 backdrop-blur-lg" : "border-transparent",
           )}
         >
           <div className="shell flex h-16 items-center justify-between gap-4 lg:h-20">
@@ -43,13 +41,13 @@ export function SiteHeader() {
             </Link>
 
             <nav aria-label="Main" className="hidden lg:block">
-              <ul className="flex items-center gap-1 p-1.5">
+              <ul className="flex items-center gap-1 rounded-full border border-border bg-card/70 p-1.5 backdrop-blur-md">
                 {navItems.map((item) => (
                   <li key={item.to}>
                     <Link
                       to={item.to}
                       activeOptions={{ exact: true }}
-                      className="block rounded-sm px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors duration-300 hover:text-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
+                      className="block rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors duration-300 hover:text-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
                     >
                       {item.label}
                     </Link>

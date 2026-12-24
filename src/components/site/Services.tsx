@@ -1,11 +1,109 @@
-import { Check, Mail, ArrowUpRight, Monitor, Smartphone } from "lucide-react";
-import { ConceptDesktop } from "@/components/mockups/ConceptSite";
-import { BrowserFrame } from "@/components/mockups/Frames";
+import { Check } from "lucide-react";
+import type { CSSProperties } from "react";
+import { ConceptDesktop, ConceptMobile } from "@/components/mockups/ConceptSite";
+import { BrowserFrame, PhoneFrame } from "@/components/mockups/Frames";
 import { emailExamples, pricing, websiteServices } from "@/config/site";
 import { ugx } from "@/config/quotations";
 import { ArrowButton, SectionHeading } from "./Bits";
 import { pickProject } from "./Hero";
 import { Reveal } from "./Reveal";
+import { Constellation } from "./Stars";
+const school = pickProject("lakeside");
+const ngo = pickProject("tuzimbe");
+const shop = pickProject("kikapu");
+const club = pickProject("rovers");
+
+/** Three concept websites fanned out, with one of them on a phone. */
+function WebsiteScene() {
+  return (
+    <div
+      role="img"
+      aria-label="Concept websites for a school, a community organisation and an online shop, shown on desktop and mobile."
+      className="relative aspect-[5/4] overflow-hidden rounded-[2rem] bg-surface lg:rounded-[3rem]"
+    >
+      <div className="halo absolute inset-0" />
+      <div className="absolute top-[9%] -left-[8%] w-[62%] -rotate-6">
+        <BrowserFrame url={school.domain}>
+          <ConceptDesktop project={school} />
+        </BrowserFrame>
+      </div>
+      <div className="absolute top-[13%] -right-[8%] w-[62%] rotate-6">
+        <BrowserFrame url={ngo.domain}>
+          <ConceptDesktop project={ngo} />
+        </BrowserFrame>
+      </div>
+      <div
+        className="drift absolute top-[34%] left-[9%] w-[74%]"
+        style={{ "--drift-duration": "12s" } as CSSProperties}
+      >
+        <BrowserFrame url={shop.domain}>
+          <ConceptDesktop project={shop} />
+        </BrowserFrame>
+      </div>
+      <div
+        className="drift absolute right-[6%] -bottom-[8%] w-[21%]"
+        style={{ "--drift-duration": "10s", "--drift-delay": "-5s" } as CSSProperties}
+      >
+        <PhoneFrame>
+          <ConceptMobile project={club} />
+        </PhoneFrame>
+      </div>
+    </div>
+  );
+}
+
+/** A message sent from a branded address, with the team's other addresses around it. */
+function EmailScene() {
+  const [first = "hello", ...rest] = emailExamples;
+  return (
+    <div
+      role="img"
+      aria-label={`An email sent from ${first}@yourbusiness.com instead of a free personal address, with more team addresses such as ${rest.map((name) => `${name}@yourbusiness.com`).join(", ")}.`}
+      className="dark relative overflow-hidden rounded-[2rem] bg-background p-5 text-foreground sm:p-10 lg:rounded-[3rem] lg:p-14"
+    >
+      <div className="halo absolute inset-0 opacity-60" />
+      <Constellation className="absolute -top-4 -right-10 w-[60%] text-gold/60" />
+
+      <p className="relative font-mono text-xs text-muted-foreground line-through decoration-brand sm:text-sm">
+        yourbusiness2019@freemail.com
+      </p>
+
+      <div className="light relative mt-4 rounded-2xl bg-card p-5 text-foreground shadow-mockup sm:p-7">
+        <div className="flex items-center gap-3.5">
+          <span className="display grid size-11 shrink-0 place-items-center rounded-full bg-gold text-xl sm:size-12">
+            Y
+          </span>
+          <div className="min-w-0">
+            <p className="truncate font-semibold">Your Business</p>
+            <p className="truncate font-mono text-xs sm:text-sm">
+              <span className="font-bold text-brand">{first}</span>
+              <span className="text-muted-foreground">@yourbusiness.com</span>
+            </p>
+          </div>
+        </div>
+        <p className="display mt-5 text-2xl sm:text-3xl">Your quotation is ready</p>
+        <div className="mt-4 space-y-2.5">
+          <span className="block h-2 w-full rounded-full bg-foreground/10" />
+          <span className="block h-2 w-11/12 rounded-full bg-foreground/10" />
+          <span className="block h-2 w-2/3 rounded-full bg-foreground/10" />
+        </div>
+      </div>
+
+      <ul className="relative mt-5 flex flex-wrap gap-2">
+        {rest.map((name) => (
+          <li
+            key={name}
+            className="rounded-full border border-border bg-card/70 px-3.5 py-2 font-mono text-xs sm:text-sm"
+          >
+            <span className="font-bold text-brand">{name}</span>
+            <span className="text-muted-foreground">@yourbusiness.com</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export const websiteDescription =
   "From a confident first presence to a dynamic, custom-built experience. We create websites with your business and your customers in mind.";
 export const emailDescription =
@@ -59,29 +157,11 @@ export function ServiceChapters({ detailed }: { detailed?: boolean }) {
             </div>
           </Reveal>
           <Reveal delay={100}>
-            <div className="relative bg-surface p-5 pt-8 sm:p-10">
-              <div className="mb-7 flex justify-between">
-                <p className="eyebrow text-brand">Designed to be experienced</p>
-                <Monitor className="size-5 text-brand" />
-              </div>
-              <div className="-rotate-2">
-                <BrowserFrame url={pickProject("meridian").domain}>
-                  <ConceptDesktop project={pickProject("meridian")} />
-                </BrowserFrame>
-              </div>
-              <div className="relative mt-6 ml-[15%] w-[85%] rotate-2">
-                <BrowserFrame url={pickProject("kikapu").domain}>
-                  <ConceptDesktop project={pickProject("kikapu")} />
-                </BrowserFrame>
-              </div>
-              <p className="mt-7 text-xs text-muted-foreground">
-                Corporate / Commerce / Custom · Concept demonstrations
-              </p>
-            </div>
+            <WebsiteScene />
           </Reveal>
         </div>
       </section>
-      <section id="business-email" className="dark bg-background text-foreground">
+      <section id="business-email" className="bg-background">
         <div className="shell grid grid-cols-[minmax(0,1fr)] items-center gap-12 py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20 lg:py-24">
           <Reveal className="lg:order-last">
             <p className="eyebrow text-brand">02 / Professional business email</p>
@@ -117,59 +197,7 @@ export function ServiceChapters({ detailed }: { detailed?: boolean }) {
             </div>
           </Reveal>
           <Reveal>
-            <div className="email-studio border border-border p-5 sm:p-9">
-              <div className="flex items-center justify-between border-b border-border pb-5">
-                <p className="eyebrow text-brand">Your business / Inbox</p>
-                <div className="flex gap-3 text-muted-foreground">
-                  <Monitor className="size-4" />
-                  <Smartphone className="size-4" />
-                </div>
-              </div>
-              <p className="mt-7 font-mono text-xs text-muted-foreground line-through sm:text-sm">
-                yourbusiness2019@freemail.com
-              </p>
-              <div className="light mt-5 bg-card p-6 text-foreground sm:p-8">
-                <div className="flex gap-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-surface text-brand">
-                    <Mail className="size-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-semibold">Your Business</p>
-                    <p className="mt-1 truncate font-mono text-xs text-muted-foreground">
-                      info@yourbusiness.com
-                    </p>
-                  </div>
-                </div>
-                <p className="display mt-7 text-3xl">
-                  A more professional
-                  <br />
-                  <em>first impression.</em>
-                </p>
-                <div className="mt-5 space-y-2">
-                  <div className="h-1.5 w-full bg-border" />
-                  <div className="h-1.5 w-4/5 bg-border" />
-                  <div className="h-1.5 w-3/5 bg-border" />
-                </div>
-                <div className="mt-7 flex items-center justify-between border-t border-border pt-4">
-                  <p className="text-xs text-muted-foreground">Sent with your business identity</p>
-                  <ArrowUpRight className="size-5 text-brand" />
-                </div>
-              </div>
-              <div className="mt-5 space-y-2">
-                {emailExamples.map((name) => (
-                  <div
-                    key={name}
-                    className="flex items-center justify-between border-b border-border py-3 font-mono text-xs sm:text-sm"
-                  >
-                    <span>
-                      {name}
-                      <span className="text-muted-foreground">@yourbusiness.com</span>
-                    </span>
-                    <Check className="size-4 text-brand" />
-                  </div>
-                ))}
-              </div>
-            </div>
+            <EmailScene />
           </Reveal>
         </div>
       </section>

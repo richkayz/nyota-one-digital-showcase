@@ -1,71 +1,83 @@
-import { Mail, ArrowUpRight, Check } from "lucide-react";
-import { useState } from "react";
+import { Mail } from "lucide-react";
+import { useState, type CSSProperties } from "react";
+
 import { ConceptDesktop, ConceptMobile } from "@/components/mockups/ConceptSite";
 import { BrowserFrame, PhoneFrame } from "@/components/mockups/Frames";
 import { projects, type Project } from "@/config/projects";
-import { ArrowButton } from "./Bits";
+import { pricing } from "@/config/site";
+import { formatUgx } from "@/lib/format-price";
+
+import { ArrowButton, Eyebrow } from "./Bits";
+import { Constellation, Star } from "./Stars";
 
 export function pickProject(id: string): Project {
-  const project = projects.find((item) => item.id === id);
+  const project = projects.find((p) => p.id === id);
   if (!project) throw new Error(`Unknown concept project: ${id}`);
   return project;
 }
+
 const directions = [
   { id: "safari", label: "Travel" },
   { id: "meridian", label: "Corporate" },
   { id: "kikapu", label: "Commerce" },
 ];
+const mobile = pickProject("kikapu");
+
+/** A concept website on desktop and phone, resting on a navy slab, with a branded email address. */
 function HeroStage() {
-  const [active, setActive] = useState("safari");
-  const project = pickProject(active);
+  const [active, setActive] = useState("meridian");
+  const desktop = pickProject(active);
   return (
-    <div className="relative min-w-0">
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <p className="eyebrow text-muted-foreground">The possibilities / Concept previews</p>
-        <ArrowUpRight className="size-5 text-brand" />
-      </div>
-      <div className="studio-stage relative aspect-[1.18/1]">
-        <div className="absolute inset-x-5 top-[7%] bottom-[4%] bg-surface" />
-        <div className="absolute inset-x-0 top-[3%] -rotate-2" key={active}>
-          <div className="quote-enter">
-            <BrowserFrame url={project.domain}>
-              <ConceptDesktop project={project} eager />
-            </BrowserFrame>
-          </div>
+    <div className="min-w-0">
+      <div
+        role="img"
+        aria-label="A concept website by NyotaOne shown in a browser window and on a phone, beside a branded business email address."
+        className="rise relative mx-auto aspect-[10/9] w-full max-w-xl lg:max-w-none"
+        style={{ "--rise-delay": "420ms" } as CSSProperties}
+      >
+        <div className="dark absolute top-[20%] right-0 bottom-[5%] left-[12%] overflow-hidden rounded-[2rem] bg-background lg:-right-[10%] lg:rounded-[3rem]">
+          <div className="halo absolute inset-0 opacity-70" />
+          <Constellation className="absolute -right-6 bottom-2 w-[70%] text-gold/70" />
         </div>
-        <div className="absolute right-[2%] bottom-0 w-[25%] rotate-3">
+        <div
+          className="drift absolute top-0 left-0 w-[88%] -rotate-2"
+          style={{ "--drift-duration": "11s" } as CSSProperties}
+        >
+          <BrowserFrame url={desktop.domain}>
+            <ConceptDesktop project={desktop} eager />
+          </BrowserFrame>
+        </div>
+        <div
+          className="drift absolute right-[3%] bottom-0 w-[29%] rotate-3"
+          style={{ "--drift-duration": "9s", "--drift-delay": "-4s" } as CSSProperties}
+        >
           <PhoneFrame>
-            <ConceptMobile project={project} />
+            <ConceptMobile project={mobile} eager />
           </PhoneFrame>
         </div>
-        <div className="absolute bottom-[8%] left-[3%] flex max-w-[71%] items-center gap-3 border border-border bg-card p-3 shadow-lift sm:p-4">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
-            <Mail className="size-4" />
+        <div
+          className="drift absolute bottom-[11%] left-0 flex items-center gap-2.5 rounded-full bg-card py-2 pr-4 pl-2 font-mono text-[11px] shadow-lift sm:text-sm"
+          style={{ "--drift-duration": "10s", "--drift-delay": "-2s" } as CSSProperties}
+        >
+          <span className="grid size-7 place-items-center rounded-full bg-gold text-foreground sm:size-8">
+            <Mail className="size-3.5" />
           </span>
-          <div className="min-w-0">
-            <p className="eyebrow text-muted-foreground text-[9px]">
-              Your business. Your identity.
-            </p>
-            <p className="mt-1 truncate font-mono text-xs sm:text-sm">info@yourbusiness.com</p>
-          </div>
-          <Check className="size-4 shrink-0 text-brand" />
+          <span>
+            <span className="font-bold">hello</span>
+            <span className="text-muted-foreground">@yourbusiness.com</span>
+          </span>
         </div>
       </div>
-      <div
-        role="group"
-        aria-label="Explore concept styles"
-        className="mt-5 flex items-center gap-1 border-t border-border pt-4"
-      >
-        {directions.map((item, index) => (
+      <div role="group" aria-label="Explore concept styles" className="mt-6 flex gap-2">
+        {directions.map((item) => (
           <button
             type="button"
             key={item.id}
             aria-label={item.label}
             aria-pressed={active === item.id}
             onClick={() => setActive(item.id)}
-            className={`min-h-11 flex-1 px-2 text-xs font-semibold transition-colors sm:text-sm ${active === item.id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-surface"}`}
+            className={`min-h-11 flex-1 rounded-full border px-2 text-xs font-semibold transition-colors sm:text-sm ${active === item.id ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:bg-surface"}`}
           >
-            <span className="mr-2 opacity-60">0{index + 1}</span>
             {item.label}
           </button>
         ))}
@@ -73,61 +85,84 @@ function HeroStage() {
     </div>
   );
 }
+
 export function Hero() {
+  const facts = [
+    { label: "Websites from", value: formatUgx(pricing.websites) },
+    { label: "Business email from", value: formatUgx(pricing.email) },
+  ].filter((fact) => fact.value);
+
   return (
     <section className="relative overflow-hidden bg-background">
-      <div className="shell grid items-center gap-12 pt-28 pb-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] lg:gap-14 lg:pt-40 lg:pb-20">
+      <div aria-hidden="true" className="halo absolute inset-0" />
+      <div className="shell relative grid gap-12 pt-28 pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-14 lg:pt-40 lg:pb-24">
         <div className="min-w-0">
-          <p className="eyebrow rise flex items-center gap-3 text-brand">
-            <span className="size-2 rounded-full bg-brand" />
-            Digital presence. Built differently.
-          </p>
-          <h1 className="display rise mt-6 text-[clamp(3.1rem,12vw,5rem)] leading-[1.02] lg:text-[clamp(4rem,6.1vw,6.5rem)]">
-            Your business
-            <br />
-            deserves a<br />
-            <em>
-              better digital
-              <br />
-              presence.
-            </em>
+          <Eyebrow className="rise">Websites · Business email</Eyebrow>
+          <h1 className="display mt-6 text-[clamp(3.6rem,17vw,5.5rem)] leading-[0.92] lg:text-[clamp(5rem,8vw,8.5rem)]">
+            <span className="rise block" style={{ "--rise-delay": "80ms" } as CSSProperties}>
+              Websites
+            </span>
+            <span className="rise block" style={{ "--rise-delay": "170ms" } as CSSProperties}>
+              that make
+            </span>
+            <span
+              className="rise flex items-start gap-3"
+              style={{ "--rise-delay": "260ms" } as CSSProperties}
+            >
+              <span>
+                you <em>shine.</em>
+              </span>
+              <Star className="twinkle mt-[0.12em] size-[0.32em] shrink-0 text-gold" />
+            </span>
           </h1>
-          <p className="mt-7 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Professional websites and business email that help you build credibility, connect with
-            customers and move forward.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ArrowButton to="/what-we-do">Explore Our Services</ArrowButton>
-            <ArrowButton to="/pricing" variant="outline">
-              Get a Quote
-            </ArrowButton>
-          </div>
-          <div className="mt-10 flex items-center gap-4 border-t border-border pt-6">
-            <p className="text-xs font-semibold text-muted-foreground">
-              Two essentials.
-              <br />
-              One digital partner.
+
+          <div className="rise" style={{ "--rise-delay": "360ms" } as CSSProperties}>
+            <p className="mt-7 max-w-md text-lg leading-relaxed text-muted-foreground sm:text-xl">
+              Exceptional websites and professional business email for ambitious businesses,
+              organisations and individuals.
             </p>
-            <span className="h-8 w-px bg-border" />
-            <p className="text-sm font-semibold">
-              Websites <span className="mx-2 text-brand">/</span> Business email
-            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ArrowButton to="/what-we-do">Explore Our Services</ArrowButton>
+              <ArrowButton to="/pricing" variant="outline">
+                Get a Quote
+              </ArrowButton>
+            </div>
+            {facts.length > 0 && (
+              <dl className="mt-10 grid grid-cols-2 gap-4 border-t border-border pt-6 sm:flex sm:gap-12">
+                {facts.map((fact) => (
+                  <div key={fact.label}>
+                    <dt className="text-xs font-semibold text-muted-foreground">{fact.label}</dt>
+                    <dd className="display mt-1 text-2xl whitespace-nowrap max-[350px]:text-xl sm:text-3xl">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
         </div>
+
         <HeroStage />
       </div>
     </section>
   );
 }
+
+const audiences = ["Businesses", "Organisations", "Schools", "Professionals", "Teams"];
+
 export function TrustStrip() {
   return (
-    <section className="border-y border-border bg-surface">
-      <div className="shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="eyebrow text-muted-foreground">For your next chapter</p>
-        <p className="text-sm font-semibold sm:text-base">
-          Small businesses <span className="mx-3 text-brand">/</span> Growing teams{" "}
-          <span className="mx-3 text-brand">/</span> Big ideas
-        </p>
+    <section className="border-y border-border bg-background">
+      <div className="shell flex flex-col gap-4 py-7 lg:flex-row lg:items-center lg:justify-between">
+        <p className="eyebrow text-muted-foreground">Built for ambition</p>
+        <ul className="display flex flex-wrap items-center gap-x-4 gap-y-2 text-2xl italic sm:text-3xl">
+          {audiences.map((audience) => (
+            <li key={audience} className="flex items-center gap-4">
+              <Star className="size-3 text-gold" />
+              {audience}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

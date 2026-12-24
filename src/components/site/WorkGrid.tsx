@@ -36,7 +36,7 @@ function ProjectTile({ project, onOpen }: { project: Project; onOpen: () => void
     <article
       className={cn(
         project.theme,
-        "group relative flex h-full flex-col overflow-hidden rounded-sm bg-concept-soft text-concept-ink transition-transform duration-700 ease-out-expo hover:-translate-y-1.5 lg:rounded-sm",
+        "group relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-concept-soft text-concept-ink transition-transform duration-700 ease-out-expo hover:-translate-y-1.5 lg:rounded-[2.5rem]",
       )}
     >
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 p-6 sm:p-9">
@@ -108,7 +108,7 @@ export function WorkGrid({ limit, swipe }: { limit?: number; swipe?: boolean }) 
               key={item}
               aria-pressed={style === item}
               onClick={() => setStyle(item)}
-              className={`min-h-11 border px-4 py-2 text-sm font-semibold ${style === item ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-surface"}`}
+              className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold ${style === item ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-surface"}`}
             >
               {item}
             </button>

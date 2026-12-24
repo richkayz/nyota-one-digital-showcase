@@ -13,7 +13,7 @@ import { Constellation } from "./Stars";
 export function WhySection() {
   return (
     <section className="bg-background px-3 py-4 sm:px-5">
-      <div className="dark relative mx-auto max-w-[96rem] overflow-hidden bg-background text-foreground">
+      <div className="dark relative mx-auto max-w-[96rem] overflow-hidden rounded-[2rem] bg-background text-foreground lg:rounded-[3rem]">
         <Constellation className="pointer-events-none absolute -top-4 -right-20 w-[28rem] text-gold/50 lg:right-auto lg:bottom-10 lg:left-10 lg:top-auto" />
         <div className="shell relative grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20 lg:py-20">
           <SectionHeading

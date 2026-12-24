@@ -28,7 +28,7 @@ export function BrowserFrame({
           <span className="size-2 rounded-full bg-foreground/25" />
           <span className="size-2 rounded-full bg-foreground/25" />
         </span>
-        <span className="min-w-0 flex-1 truncate bg-background/70 px-3 py-0.5 text-center font-mono text-[10px] text-muted-foreground">
+        <span className="min-w-0 flex-1 truncate rounded-full bg-background/70 px-3 py-0.5 text-center font-mono text-[10px] text-muted-foreground">
           {url}
         </span>
         <span className="w-9" />
