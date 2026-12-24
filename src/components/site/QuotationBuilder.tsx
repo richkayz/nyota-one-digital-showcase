@@ -1,3 +1,4 @@
+import { canTrack } from "@/lib/consent";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
@@ -43,6 +44,18 @@ export function QuotationBuilder() {
     deadline: "",
   });
   const heading = useRef<HTMLHeadingElement>(null);
+  const trackedStart = useRef(false);
+  const trackStart = () => {
+    if (trackedStart.current) return;
+    trackedStart.current = true;
+    void canTrack("analytics").then((allowed) => {
+      if (!allowed) return;
+      window.__lovableEvents?.track?.("project.quote_started");
+      window.dispatchEvent(
+        new CustomEvent("nyota-conversion", { detail: { name: "quote_started" } }),
+      );
+    });
+  };
   useEffect(() => setReady(true), []);
   useEffect(() => {
     if (step > 0) heading.current?.focus();
@@ -67,7 +80,39 @@ export function QuotationBuilder() {
   const labels = emailOnly
     ? ["Service", "Requirements", "Review", "Request"]
     : ["Package", "Domain", "Email", "Quotation"];
-  const next = () => setStep((current) => Math.min(3, current + 1));
+  const trackSelection = (id: PackageId) => {
+    void canTrack("analytics").then((allowed) => {
+      if (!allowed) return;
+      window.__lovableEvents?.track?.("project.package_selected", { package: id });
+      window.dispatchEvent(
+        new CustomEvent("nyota-conversion", {
+          detail: { name: "package_selected", properties: { package: id } },
+        }),
+      );
+    });
+  };
+  const next = () => {
+    if (step === 2)
+      void canTrack("analytics").then((allowed) => {
+        if (!allowed) return;
+        window.__lovableEvents?.track?.("project.quote_completed", {
+          service: emailOnly ? "email" : "website",
+          package: emailOnly ? "EMAIL" : (packageId ?? "NONE"),
+        });
+        window.dispatchEvent(
+          new CustomEvent("nyota-conversion", {
+            detail: {
+              name: "quote_completed",
+              properties: {
+                service: emailOnly ? "email" : "website",
+                package: emailOnly ? "EMAIL" : (packageId ?? "NONE"),
+              },
+            },
+          }),
+        );
+      });
+    setStep((current) => Math.min(3, current + 1));
+  };
   return (
     <section aria-label="Instant quotation" className="bg-background pt-28 pb-20 lg:pt-36 lg:pb-28">
       <div className="shell">
@@ -88,6 +133,16 @@ export function QuotationBuilder() {
             <button
               type="button"
               onClick={() => {
+                if (!emailOnly)
+                  void canTrack("analytics").then((allowed) => {
+                    if (!allowed) return;
+                    window.__lovableEvents?.track?.("project.business_email_enquiry");
+                    window.dispatchEvent(
+                      new CustomEvent("nyota-conversion", {
+                        detail: { name: "business_email_enquiry" },
+                      }),
+                    );
+                  });
                 setEmailOnly(!emailOnly);
                 setStep(emailOnly ? 0 : 1);
               }}
@@ -98,7 +153,7 @@ export function QuotationBuilder() {
             </button>
           </div>
         </div>
-        <div className="quote-workspace border border-border bg-card">
+        <div className="quote-workspace border border-border bg-card" onClick={trackStart}>
           <nav aria-label="Quotation progress" className="border-b border-border px-4 py-5 sm:px-9">
             <ol className="grid grid-cols-4 gap-2">
               {labels.map((label, index) => (
@@ -149,6 +204,7 @@ export function QuotationBuilder() {
                 {step === 0 && (
                   <PackageGuide
                     onChoose={(id) => {
+                      trackSelection(id);
                       setPackageId(id);
                       setEmailOnly(false);
                       setAdditional("0");
@@ -172,6 +228,7 @@ export function QuotationBuilder() {
                         disabled={!ready}
                         onClick={() => {
                           setEmailOnly(false);
+                          trackSelection(item.id);
                           setPackageId(item.id);
                           setAdditional("0");
                           next();

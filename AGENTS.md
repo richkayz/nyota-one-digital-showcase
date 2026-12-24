@@ -35,3 +35,7 @@ use the editor.
 - Dark bands are any element with the `dark` class (tokens re-scope to it); `light` resets inside one. Why: sections alternate navy and light without duplicate colour tokens.
 - Website mockups are drawn in code (`src/components/mockups/`), sized in em against container width, with one photo per concept. Why: sharp at any size and no text baked into images.
 - Enquiries are written by `src/lib/enquiries.functions.ts` with the admin client; `project_enquiries` has no visitor policies. Why: visitors must never read submissions.
+
+- SEO uses leaf metadata from `src/config/seo.ts`, a canonical production sitemap, and server response indexing headers; preview hosts never select a canonical URL. Why: one public identity without indexing drafts.
+- The initial Insights collection is a fixed set of ten guides; move a growing editorial collection to Cloud and load one guide per request. Why: avoid unbounded Worker module memory.
+- Consent uses the provided purpose-based module; Google tracking stays off on Contact and query-bearing pages, and events never carry enquiry text or destination URLs. Why: quotation handoff may contain personal project details.

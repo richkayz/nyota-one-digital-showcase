@@ -3,7 +3,7 @@ import corporate from "@/assets/concept-corporate.jpg.asset.json";
 import { contact } from "./site";
 
 export const canonicalOrigin = "https://nyotaone.com";
-export const googleBusinessProfileUrl: string | null = null;
+export const googleBusinessProfileUrl: string | null = "https://share.google/R50Av3Trptwt4FT9a";
 export const organizationId = `${canonicalOrigin}/#organization`;
 export const websiteId = `${canonicalOrigin}/#website`;
 export const absoluteUrl = (path: string) => new URL(path, canonicalOrigin).href;
@@ -17,6 +17,7 @@ export const publicPages = [
   "/pricing",
   "/contact",
   "/insights",
+  "/privacy",
 ] as const;
 
 export function seoHead(

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.package_selected": {
+      "event_schema_version": 1,
+      "description": "A visitor chooses a website package directly or through guidance.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "package": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "package"
+        ],
+        "type": "object"
+      }
+    },
+    "project.quote_started": {
+      "event_schema_version": 1,
+      "description": "A visitor first interacts with the quotation workspace.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    }
+  }
+}

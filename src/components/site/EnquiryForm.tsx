@@ -1,3 +1,4 @@
+import { canTrack } from "@/lib/consent";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, CircleAlert, CircleCheck, Loader2 } from "lucide-react";
@@ -76,6 +77,9 @@ export function EnquiryForm({
     mutationFn: (data: EnquiryInput) => submit({ data }),
     onSuccess: (result) => {
       if (result.ok) {
+        void canTrack("analytics").then((allowed) => {
+          if (allowed) window.__lovableEvents?.track?.("project.enquiry_submitted");
+        });
         setSent(true);
         setValues(emptyEnquiry);
       }

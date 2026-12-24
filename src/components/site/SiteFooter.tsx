@@ -14,6 +14,7 @@ const links = [
   { to: "/pricing", label: "Pricing" },
   { to: "/contact", label: "Contact" },
   { to: "/insights", label: "Insights" },
+  { to: "/privacy", label: "Privacy" },
 ] as const;
 
 const heading = "eyebrow text-brand";
@@ -109,6 +110,13 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {brand.name}. All rights reserved.
           </p>
+          <button
+            type="button"
+            className="min-h-11 text-left underline underline-offset-4"
+            onClick={() => window.dispatchEvent(new Event("nyota-cookie-settings"))}
+          >
+            Cookie settings
+          </button>
           <p>{brand.tagline}</p>
         </div>
       </div>

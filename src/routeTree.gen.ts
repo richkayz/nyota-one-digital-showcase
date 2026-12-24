@@ -16,6 +16,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as OurWorkRouteImport } from './routes/our-work'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WebsiteDesignRouteImport } from './routes/website-design'
 import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
@@ -56,6 +57,11 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -85,6 +91,7 @@ export interface FileRoutesByFullPath {
   '/insights': typeof InsightsRoute
   '/our-work': typeof OurWorkRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/website-design': typeof WebsiteDesignRoute
   '/what-we-do': typeof WhatWeDoRoute
@@ -98,6 +105,7 @@ export interface FileRoutesByTo {
   '/insights': typeof InsightsRoute
   '/our-work': typeof OurWorkRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/website-design': typeof WebsiteDesignRoute
   '/what-we-do': typeof WhatWeDoRoute
@@ -112,6 +120,7 @@ export interface FileRoutesById {
   '/insights': typeof InsightsRoute
   '/our-work': typeof OurWorkRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/website-design': typeof WebsiteDesignRoute
   '/what-we-do': typeof WhatWeDoRoute
@@ -127,6 +136,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/our-work'
     | '/pricing'
+    | '/privacy'
     | '/sitemap.xml'
     | '/website-design'
     | '/what-we-do'
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/our-work'
     | '/pricing'
+    | '/privacy'
     | '/sitemap.xml'
     | '/website-design'
     | '/what-we-do'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/our-work'
     | '/pricing'
+    | '/privacy'
     | '/sitemap.xml'
     | '/website-design'
     | '/what-we-do'
@@ -167,6 +179,7 @@ export interface RootRouteChildren {
   InsightsRoute: typeof InsightsRoute
   OurWorkRoute: typeof OurWorkRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WebsiteDesignRoute: typeof WebsiteDesignRoute
   WhatWeDoRoute: typeof WhatWeDoRoute
@@ -224,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -263,6 +283,7 @@ const rootRouteChildren: RootRouteChildren = {
   InsightsRoute: InsightsRoute,
   OurWorkRoute: OurWorkRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WebsiteDesignRoute: WebsiteDesignRoute,
   WhatWeDoRoute: WhatWeDoRoute,

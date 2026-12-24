@@ -1,3 +1,6 @@
+import consentDefaults from "@/lib/consent-defaults.js?raw";
+import { CookieConsent } from "@/components/site/CookieConsent";
+import { GoogleAnalytics } from "@/components/site/GoogleAnalytics";
 import { businessIdentity } from "@/config/seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -102,6 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [
+      { children: consentDefaults },
       {
         type: "application/ld+json",
         children: JSON.stringify(businessIdentity).replace(/</g, "\\u003c"),
@@ -134,7 +138,9 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        <div id="site-content">{children}</div>
+        <GoogleAnalytics />
+        <CookieConsent />
         <Scripts />
       </body>
     </html>
