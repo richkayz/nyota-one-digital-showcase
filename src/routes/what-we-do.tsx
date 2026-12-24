@@ -4,7 +4,7 @@ import { CtaBand, PageHero } from "@/components/site/Bits";
 import { PricingSection, ProcessSection } from "@/components/site/Sections";
 import { ServiceChapters } from "@/components/site/Services";
 
-const title = "What We Do — Website design & business email | NyotaOne";
+const title = "What We Do — Website design and business email | NyotaOne";
 const description =
   "Two essential services from one digital partner: website design and development, and professional business email addresses for your organisation.";
 

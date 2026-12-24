@@ -98,4 +98,14 @@ describe("Visitors can create a detailed quotation from a few selections without
     expect(result).toHaveTextContent("First 3 email addresses, without a website");
     expect(result).not.toHaveTextContent("One-time project total");
   });
+  it("A visitor who looked at BESPOKE and then asks for email only gets the UGX 100,000 email offer", () => {
+    render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("radio", { name: "BESPOKE" }));
+    fireEvent.click(screen.getByRole("button", { name: "Only need business email?" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    fireEvent.click(screen.getByRole("button", { name: "Reveal my quotation" }));
+    const result = screen.getByRole("region", { name: "Your quotation" });
+    expect(result).toHaveTextContent("UGX 100,000");
+    expect(result).not.toHaveTextContent("UGX 400,000");
+  });
 });

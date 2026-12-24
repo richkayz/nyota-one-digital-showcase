@@ -7,7 +7,7 @@ import { PricingSection, WhySection } from "@/components/site/Sections";
 import { ServiceChapters } from "@/components/site/Services";
 import { ConceptNotice, WorkGrid } from "@/components/site/WorkGrid";
 
-const title = "NyotaOne — Website design & professional business email";
+const title = "NyotaOne — Website design and professional business email";
 const description =
   "Your business deserves a better digital presence. Professional website design and business email, with clear LAUNCH, GROWTH and BESPOKE packages.";
 

@@ -46,8 +46,8 @@ function Contact() {
       />
 
       <section className="bg-background pt-16">
-        <div className="shell grid gap-8 pb-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10 lg:pb-28">
-          <div className="-mx-2 rounded-[2rem] bg-card p-6 shadow-lift sm:mx-0 sm:p-10 lg:rounded-[2.5rem] lg:p-14">
+        <div className="shell grid grid-cols-[minmax(0,1fr)] gap-8 pb-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10 lg:pb-28">
+          <div className="-mx-2 rounded-[2rem] bg-card p-6 shadow-lift max-[350px]:p-4 sm:mx-0 sm:p-10 lg:rounded-[2.5rem] lg:p-14">
             <h2 className="display text-4xl sm:text-5xl">Project enquiry</h2>
             <p className="mt-3 text-muted-foreground">Fields marked optional can be left empty.</p>
             <div className="mt-9">

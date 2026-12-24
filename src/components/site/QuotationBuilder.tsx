@@ -39,7 +39,7 @@ export function QuotationBuilder() {
     if (step > 0) heading.current?.focus();
   }, [step]);
   const selected = packageId ? getPackage(packageId) : null;
-  const bespoke = packageId === "BESPOKE";
+  const bespoke = !emailOnly && packageId === "BESPOKE";
   const count = Number(additional);
   const validCount =
     additional.trim() !== "" &&
@@ -463,6 +463,7 @@ export function QuotationBuilder() {
                         !ready ||
                         (!emailOnly && !packageId) ||
                         (step === 2 &&
+                          !emailOnly &&
                           (!validCount || (bespoke && requirements.trim().length < 20)))
                       }
                       onClick={next}
@@ -478,7 +479,8 @@ export function QuotationBuilder() {
                 </div>
               </div>
             </div>
-            <aside
+            <div
+              role="group"
               aria-label="Package preview"
               className="dark relative min-w-0 overflow-hidden bg-background p-6 text-foreground sm:p-9 lg:p-10"
             >
@@ -555,7 +557,7 @@ export function QuotationBuilder() {
                   No sign-up. No obligation. Just a clear starting point.
                 </p>
               </div>
-            </aside>
+            </div>
           </div>
         </div>
       </div>

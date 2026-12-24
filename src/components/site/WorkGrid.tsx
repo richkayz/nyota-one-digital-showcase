@@ -120,7 +120,7 @@ export function WorkGrid({ limit, swipe }: { limit?: number; swipe?: boolean }) 
           "gap-5 lg:grid lg:grid-cols-12",
           swipe
             ? "no-scrollbar -mx-5 flex snap-x snap-mandatory overflow-x-auto px-5 pb-2 md:-mx-10 md:px-10 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0"
-            : "grid",
+            : "grid grid-cols-[minmax(0,1fr)]",
         )}
         {...(swipe ? { role: "list", "aria-label": "Concept projects" } : {})}
       >

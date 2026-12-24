@@ -278,7 +278,12 @@ export function EnquiryForm({
         </p>
       )}
 
-      <Button type="submit" size="xl" disabled={mutation.isPending} className="w-full sm:w-auto">
+      <Button
+        type="submit"
+        size="xl"
+        disabled={mutation.isPending}
+        className="w-full max-[380px]:px-5 max-[380px]:text-sm sm:w-auto"
+      >
         {mutation.isPending ? (
           <>
             <Loader2 className="animate-spin" aria-hidden="true" />

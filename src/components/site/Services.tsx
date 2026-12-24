@@ -28,7 +28,7 @@ export function ServiceChapters({ detailed }: { detailed?: boolean }) {
         </div>
       )}
       <section id="websites" className="bg-background">
-        <div className="shell grid items-center gap-10 py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:py-20">
+        <div className="shell grid grid-cols-[minmax(0,1fr)] items-center gap-10 py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:py-20">
           <Reveal>
             <p className="eyebrow text-brand">01 / Website design & development</p>
             <h2 className="display mt-5 text-4xl sm:text-6xl">
@@ -82,7 +82,7 @@ export function ServiceChapters({ detailed }: { detailed?: boolean }) {
         </div>
       </section>
       <section id="business-email" className="dark bg-background text-foreground">
-        <div className="shell grid items-center gap-12 py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20 lg:py-24">
+        <div className="shell grid grid-cols-[minmax(0,1fr)] items-center gap-12 py-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-20 lg:py-24">
           <Reveal className="lg:order-last">
             <p className="eyebrow text-brand">02 / Professional business email</p>
             <h2 className="display mt-5 text-4xl sm:text-6xl">
