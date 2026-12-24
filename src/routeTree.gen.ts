@@ -11,11 +11,15 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BusinessEmailRouteImport } from './routes/business-email'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as OurWorkRouteImport } from './routes/our-work'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as WebsiteDesignRouteImport } from './routes/website-design'
 import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
+import { Route as InsightsSlugRouteImport } from './routes/insights_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -27,9 +31,19 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BusinessEmailRoute = BusinessEmailRouteImport.update({
+  id: '/business-email',
+  path: '/business-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OurWorkRoute = OurWorkRouteImport.update({
@@ -47,78 +61,116 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WebsiteDesignRoute = WebsiteDesignRouteImport.update({
+  id: '/website-design',
+  path: '/website-design',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WhatWeDoRoute = WhatWeDoRouteImport.update({
   id: '/what-we-do',
   path: '/what-we-do',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsSlugRoute = InsightsSlugRouteImport.update({
+  id: '/insights_/$slug',
+  path: '/insights/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/business-email': typeof BusinessEmailRoute
   '/contact': typeof ContactRoute
+  '/insights': typeof InsightsRoute
   '/our-work': typeof OurWorkRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/website-design': typeof WebsiteDesignRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/insights/$slug': typeof InsightsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/business-email': typeof BusinessEmailRoute
   '/contact': typeof ContactRoute
+  '/insights': typeof InsightsRoute
   '/our-work': typeof OurWorkRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/website-design': typeof WebsiteDesignRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/insights/$slug': typeof InsightsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/business-email': typeof BusinessEmailRoute
   '/contact': typeof ContactRoute
+  '/insights': typeof InsightsRoute
   '/our-work': typeof OurWorkRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/website-design': typeof WebsiteDesignRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/insights_/$slug': typeof InsightsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/business-email'
     | '/contact'
+    | '/insights'
     | '/our-work'
     | '/pricing'
     | '/sitemap.xml'
+    | '/website-design'
     | '/what-we-do'
+    | '/insights/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/business-email'
     | '/contact'
+    | '/insights'
     | '/our-work'
     | '/pricing'
     | '/sitemap.xml'
+    | '/website-design'
     | '/what-we-do'
+    | '/insights/$slug'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/business-email'
     | '/contact'
+    | '/insights'
     | '/our-work'
     | '/pricing'
     | '/sitemap.xml'
+    | '/website-design'
     | '/what-we-do'
+    | '/insights_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BusinessEmailRoute: typeof BusinessEmailRoute
   ContactRoute: typeof ContactRoute
+  InsightsRoute: typeof InsightsRoute
   OurWorkRoute: typeof OurWorkRoute
   PricingRoute: typeof PricingRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  WebsiteDesignRoute: typeof WebsiteDesignRoute
   WhatWeDoRoute: typeof WhatWeDoRoute
+  InsightsSlugRoute: typeof InsightsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -137,11 +189,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/business-email': {
+      id: '/business-email'
+      path: '/business-email'
+      fullPath: '/business-email'
+      preLoaderRoute: typeof BusinessEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/our-work': {
@@ -165,11 +231,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/website-design': {
+      id: '/website-design'
+      path: '/website-design'
+      fullPath: '/website-design'
+      preLoaderRoute: typeof WebsiteDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/what-we-do': {
       id: '/what-we-do'
       path: '/what-we-do'
       fullPath: '/what-we-do'
       preLoaderRoute: typeof WhatWeDoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights_/$slug': {
+      id: '/insights_/$slug'
+      path: '/insights/$slug'
+      fullPath: '/insights/$slug'
+      preLoaderRoute: typeof InsightsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -178,11 +258,15 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BusinessEmailRoute: BusinessEmailRoute,
   ContactRoute: ContactRoute,
+  InsightsRoute: InsightsRoute,
   OurWorkRoute: OurWorkRoute,
   PricingRoute: PricingRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  WebsiteDesignRoute: WebsiteDesignRoute,
   WhatWeDoRoute: WhatWeDoRoute,
+  InsightsSlugRoute: InsightsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

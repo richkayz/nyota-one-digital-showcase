@@ -1,3 +1,4 @@
+import { seoHead, corporateShareImage } from "@/config/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
@@ -7,22 +8,13 @@ import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { Reveal } from "@/components/site/Reveal";
 import { contact, whatsappUrl } from "@/config/site";
 
-const title = "Contact NyotaOne — Start your project";
+const title = "Contact NyotaOne | Website Design and Business Email Uganda";
 const description =
-  "Contact NyotaOne about your website or professional business email project. Send an enquiry, chat on WhatsApp or reach us by email.";
+  "Contact NyotaOne for website design, development and professional business email in Uganda. Send your quotation, chat on WhatsApp or email us.";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: z.object({ quotation: z.string().optional(), service: z.string().optional() }),
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => seoHead("/contact", title, description),
   component: Contact,
 });
 

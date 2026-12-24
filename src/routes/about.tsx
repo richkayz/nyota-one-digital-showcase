@@ -1,3 +1,4 @@
+import { seoHead, corporateShareImage } from "@/config/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ArrowButton, CtaBand, Eyebrow, PageHero, SectionHeading } from "@/components/site/Bits";
@@ -7,21 +8,12 @@ import { WhySection } from "@/components/site/Sections";
 import { Star } from "@/components/site/Stars";
 import { audiences, brand } from "@/config/site";
 
-const title = "About NyotaOne — A better way to show up digitally";
+const title = "About NyotaOne | Website Design Company Uganda";
 const description =
-  "NyotaOne is a digital design and development brand helping businesses, organisations and professionals establish a stronger online presence.";
+  "Learn how NyotaOne approaches website design, development and professional business email for ambitious Ugandan businesses and organisations.";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => seoHead("/about", title, description),
   component: About,
 });
 

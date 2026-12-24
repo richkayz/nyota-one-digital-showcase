@@ -1,23 +1,15 @@
+import { seoHead, corporateShareImage } from "@/config/seo";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { CtaBand, PageHero } from "@/components/site/Bits";
 import { ConceptNotice, WorkGrid } from "@/components/site/WorkGrid";
 
-const title = "Our Work — Website design concepts | NyotaOne";
+const title = "Website Design Portfolio Uganda | NyotaOne Concepts";
 const description =
-  "Explore NyotaOne website concepts for corporate businesses, travel companies, schools, NGOs, content platforms and online shops.";
+  "Explore clearly labelled NyotaOne website concepts for travel, schools, NGOs, corporate businesses and retail, with desktop and mobile previews.";
 
 export const Route = createFileRoute("/our-work")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => seoHead("/our-work", title, description, { image: corporateShareImage }),
   component: OurWork,
 });
 

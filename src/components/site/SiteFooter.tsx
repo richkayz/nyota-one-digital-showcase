@@ -1,3 +1,4 @@
+import { googleBusinessProfileUrl } from "@/config/seo";
 import { Link } from "@tanstack/react-router";
 
 import { brand, contact, whatsappUrl } from "@/config/site";
@@ -12,6 +13,7 @@ const links = [
   { to: "/about", label: "About" },
   { to: "/pricing", label: "Pricing" },
   { to: "/contact", label: "Contact" },
+  { to: "/insights", label: "Insights" },
 ] as const;
 
 const heading = "eyebrow text-brand";
@@ -50,12 +52,12 @@ export function SiteFooter() {
             <h2 className={heading}>Services</h2>
             <ul className="mt-4">
               <li>
-                <Link to="/what-we-do" hash="websites" className={item}>
+                <Link to="/website-design" className={item}>
                   Website design &amp; development
                 </Link>
               </li>
               <li>
-                <Link to="/what-we-do" hash="business-email" className={item}>
+                <Link to="/business-email" className={item}>
                   Professional business email
                 </Link>
               </li>
@@ -65,6 +67,18 @@ export function SiteFooter() {
           <div className="col-span-2 lg:col-span-1">
             <h2 className={heading}>Contact</h2>
             <ul className="mt-4">
+              {googleBusinessProfileUrl && (
+                <li>
+                  <a
+                    href={googleBusinessProfileUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={item}
+                  >
+                    NyotaOne on Google
+                  </a>
+                </li>
+              )}
               <li>
                 <a href={`mailto:${contact.email}`} className={item}>
                   {contact.email}

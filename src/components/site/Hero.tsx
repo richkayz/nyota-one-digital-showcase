@@ -118,8 +118,8 @@ export function Hero() {
 
           <div className="rise" style={{ "--rise-delay": "360ms" } as CSSProperties}>
             <p className="mt-7 max-w-md text-lg leading-relaxed text-muted-foreground sm:text-xl">
-              Exceptional websites and professional business email for ambitious businesses,
-              organisations and individuals.
+              Professional website design and business email for ambitious businesses,
+              organisations and individuals in Uganda.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ArrowButton to="/what-we-do">Explore Our Services</ArrowButton>
