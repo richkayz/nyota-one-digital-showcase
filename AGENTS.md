@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Business details (prices, contact details, service lists, concept projects) live in `src/config/`; pages read them from there. Why: the owner changes them in one place.
+- Dark bands are any element with the `dark` class (tokens re-scope to it); `light` resets inside one. Why: sections alternate navy and light without duplicate colour tokens.
+- Website mockups are drawn in code (`src/components/mockups/`), sized in em against container width, with one photo per concept. Why: sharp at any size and no text baked into images.
+- Enquiries are written by `src/lib/enquiries.functions.ts` with the admin client; `project_enquiries` has no visitor policies. Why: visitors must never read submissions.

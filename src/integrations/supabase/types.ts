@@ -14,7 +14,46 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      project_enquiries: {
+        Row: {
+          budget: string
+          country: string
+          created_at: string
+          description: string
+          email: string
+          full_name: string
+          id: string
+          organisation: string
+          service: string
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          budget?: string
+          country: string
+          created_at?: string
+          description: string
+          email: string
+          full_name: string
+          id?: string
+          organisation?: string
+          service: string
+          whatsapp?: string
+        }
+        Update: {
+          budget?: string
+          country?: string
+          created_at?: string
+          description?: string
+          email?: string
+          full_name?: string
+          id?: string
+          organisation?: string
+          service?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
