@@ -173,7 +173,7 @@ export function PricingSection() {
                 Clear from <em>the start.</em>
               </>
             }
-            intro="Three starting points. One clear way forward. Choose your package, domain and team inboxes — see your project cost and annual email charges separately."
+            intro="Design included free. Renew each year at your starting package price. See initial costs, package renewal and extra inbox charges separately — with 50% before work and 50% before launch."
           />
           <Reveal delay={120} className="mt-9">
             <ArrowButton to="/pricing">Get an Instant Quote</ArrowButton>

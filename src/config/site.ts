@@ -18,7 +18,7 @@ export const pricing: { websites: Price; email: Price } = {
   websites: {
     ugx: 120_000,
     usd: null,
-    note: "LAUNCH: a static business website, one custom business email address and a generic domain included. Website package cost is one-time; additional inboxes are charged annually.",
+    note: "LAUNCH: a static business website, one custom business email address and a generic domain included. Design included free. Initial package UGX 120,000; renewal UGX 120,000 per year. Additional inboxes charged separately.",
   },
   email: {
     ugx: 100_000,

@@ -47,6 +47,7 @@ export type PackageId = (typeof packages)[number]["id"];
 export type DomainType = "Generic domain" | "Uganda domain";
 export const domainAddition = 150_000;
 export const inboxRates = { standard: 50_000, bulk: 30_000, threshold: 50 };
+export const paymentTerms = { depositPercent: 50, balancePercent: 50 };
 export function getPackage(id: PackageId) {
   return packages.find((item) => item.id === id)!;
 }
@@ -63,6 +64,9 @@ export function calculateQuotation(id: PackageId, domain: DomainType, additional
     rate,
     domainCost,
     projectTotal: selected.price + domainCost,
+    annualRenewal: selected.price,
+    deposit: ((selected.price + domainCost) * paymentTerms.depositPercent) / 100,
+    balance: ((selected.price + domainCost) * paymentTerms.balancePercent) / 100,
     annualEmails: count * rate,
   };
 }

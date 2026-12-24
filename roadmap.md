@@ -1,2 +1,3 @@
 # Current work
-- No open implementation tasks. BESPOKE pricing is assessed individually from visitor requirements.
+- No open customer-guidance implementation tasks.
+- Existing launch blocker from the audit: automated enquiries to support@nyotaone.com still need verified email sending configuration. This guidance work does not change notification delivery.

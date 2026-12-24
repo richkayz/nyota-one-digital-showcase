@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { QuotationBuilder } from "@/components/site/QuotationBuilder";
+import { CustomerNextSteps } from "@/components/site/CustomerGuidance";
 
 const title = "Pricing — Your instant NyotaOne quotation";
 const description =
@@ -17,5 +18,14 @@ export const Route = createFileRoute("/pricing")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: QuotationBuilder,
+  component: Pricing,
 });
+
+function Pricing() {
+  return (
+    <>
+      <QuotationBuilder />
+      <CustomerNextSteps />
+    </>
+  );
+}

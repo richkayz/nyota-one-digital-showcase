@@ -24,6 +24,8 @@ import {
   type DomainType,
 } from "@/config/quotations";
 import { contact, pricing } from "@/config/site";
+import { PackageGuide } from "./CustomerGuidance";
+import { ProjectBrief, type BriefDraft } from "./ProjectBrief";
 
 export function QuotationBuilder() {
   const [ready, setReady] = useState(false);
@@ -33,6 +35,13 @@ export function QuotationBuilder() {
   const [additional, setAdditional] = useState("0");
   const [requirements, setRequirements] = useState("");
   const [emailOnly, setEmailOnly] = useState(false);
+  const [brief, setBrief] = useState("");
+  const [briefDraft, setBriefDraft] = useState<BriefDraft>({
+    pages: "",
+    content: "",
+    logo: "",
+    deadline: "",
+  });
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => setReady(true), []);
   useEffect(() => {
@@ -47,13 +56,14 @@ export function QuotationBuilder() {
     count >= 0 &&
     Number.isSafeInteger(count * 50_000);
   const quote = packageId ? calculateQuotation(packageId, domain, validCount ? count : 0) : null;
-  const summary = emailOnly
+  const quotationSummary = emailOnly
     ? `NyotaOne — Business email request\nStandalone business email: ${ugx(pricing.email.ugx ?? 100_000)} for the first 3 email addresses, without a website.\n${requirements}`
     : bespoke
-      ? `NyotaOne — BESPOKE custom quotation request\nStarting reference: ${ugx(selected?.price ?? 400_000)} (not a fixed total).\nDomain and email quoted separately.\nEmail accounts required: ${additional}\nProject requirements: ${requirements}`
+      ? `NyotaOne — BESPOKE custom quotation request\nStarting reference: ${ugx(selected?.price ?? 400_000)} (not a fixed total).\nDesign included free. Renewal equals the individually agreed starting package price.\nPayment: 50% deposit before work starts, 50% balance before launch; amounts follow the agreed quotation.\nDomain and email quoted separately.\nEmail accounts required: ${additional}\nProject requirements: ${requirements}`
       : quote
-        ? `NyotaOne quotation\nPackage: ${packageId}\nWebsite package cost (one-time): ${ugx(quote.selected.price)}\nDomain: ${domain}\nDomain additional charge (one-time): ${ugx(quote.domainCost)}\nIncluded email accounts: ${quote.selected.includedEmails}\nAdditional email accounts: ${quote.additional}\nTotal email accounts: ${quote.totalAccounts}\nAnnual rate per additional inbox: ${ugx(quote.rate)}\nOne-time project total: ${ugx(quote.projectTotal)}\nAdditional email charges (annual, separate): ${ugx(quote.annualEmails)} per year`
+        ? `NyotaOne quotation\nPackage: ${packageId}\nInitial website package cost (one-time): ${ugx(quote.selected.price)}\nDomain: ${domain}\nDomain additional charge (one-time): ${ugx(quote.domainCost)}\nIncluded email accounts: ${quote.selected.includedEmails}\nAdditional email accounts: ${quote.additional}\nTotal email accounts: ${quote.totalAccounts}\nAnnual rate per additional inbox: ${ugx(quote.rate)}\nOne-time project total: ${ugx(quote.projectTotal)}\nAdditional email charges (annual, separate): ${ugx(quote.annualEmails)} per year\nDesign: included free\nWebsite package renewal (annual, separate): ${ugx(quote.annualRenewal)} per year\nDeposit before work starts (50% of one-time project total): ${ugx(quote.deposit)}\nBalance before launch (50% of one-time project total): ${ugx(quote.balance)}\nAnnual charges are billed separately from the project deposit and balance.`
         : "";
+  const summary = [quotationSummary, emailOnly ? "" : brief].filter(Boolean).join("\n\n");
   const labels = emailOnly
     ? ["Service", "Requirements", "Review", "Request"]
     : ["Package", "Domain", "Email", "Quotation"];
@@ -136,6 +146,16 @@ export function QuotationBuilder() {
                             ? "Your professional email starts here."
                             : "Your next chapter, in numbers."}
                 </h2>
+                {step === 0 && (
+                  <PackageGuide
+                    onChoose={(id) => {
+                      setPackageId(id);
+                      setEmailOnly(false);
+                      setAdditional("0");
+                      next();
+                    }}
+                  />
+                )}
                 {step === 0 && (
                   <div
                     role="radiogroup"
@@ -362,6 +382,11 @@ export function QuotationBuilder() {
                         </p>
                         <p className="mt-5 whitespace-pre-wrap text-sm">{requirements}</p>
                         <p className="mt-3 text-sm">Email accounts required: {additional}</p>
+                        <p className="mt-4 text-sm text-muted-foreground">
+                          Design included free. Renewal matches the individually agreed starting
+                          package price. Pay 50% before work and 50% before launch; amounts are
+                          confirmed in your custom quotation.
+                        </p>
                       </div>
                     ) : emailOnly ? (
                       <div className="my-6 border-y border-border py-6">
@@ -405,9 +430,50 @@ export function QuotationBuilder() {
                               Recurring email charges are not included in the one-time project
                               total.
                             </p>
+                            <div
+                              className="mt-6 border-t border-border pt-6"
+                              aria-label="Renewal and payment terms"
+                              role="group"
+                            >
+                              <p className="text-sm text-muted-foreground">
+                                Website package renewal · Separate annual cost
+                              </p>
+                              <p className="mt-2 text-2xl font-semibold">
+                                {ugx(quote.annualRenewal)}{" "}
+                                <span className="text-sm font-normal">per year</span>
+                              </p>
+                              <p className="mt-3 text-xs text-muted-foreground">
+                                Design included free. Renewal keeps your website, domain and
+                                included emails running. The Uganda-domain addition is a one-time
+                                charge. Additional inboxes remain separate.
+                              </p>
+                              <dl className="mt-5 space-y-3 text-sm">
+                                <div className="flex justify-between gap-4">
+                                  <dt>50% deposit · Before work starts</dt>
+                                  <dd className="shrink-0 font-semibold">{ugx(quote.deposit)}</dd>
+                                </div>
+                                <div className="flex justify-between gap-4">
+                                  <dt>50% balance · Before launch</dt>
+                                  <dd className="shrink-0 font-semibold">{ugx(quote.balance)}</dd>
+                                </div>
+                              </dl>
+                              <p className="mt-3 text-xs text-muted-foreground">
+                                The split applies to the one-time project total. Annual package
+                                renewal and additional inbox charges are separate; no payment is
+                                collected here.
+                              </p>
+                            </div>
                           </div>
                         </>
                       )
+                    )}
+                    {!emailOnly && (
+                      <ProjectBrief
+                        onChange={setBrief}
+                        draft={briefDraft}
+                        onDraftChange={setBriefDraft}
+                        attached={Boolean(brief)}
+                      />
                     )}
                     <div className="space-y-3">
                       <Button asChild size="xl" className="w-full">
@@ -524,6 +590,15 @@ export function QuotationBuilder() {
                         Separate additional email charge
                       </p>
                       <p className="mt-2 text-xl font-semibold">{ugx(quote.annualEmails)} / year</p>
+                      <p className="mt-5 text-xs text-muted-foreground">
+                        Separate website package renewal
+                      </p>
+                      <p className="mt-2 text-xl font-semibold">
+                        {ugx(quote.annualRenewal)} / year
+                      </p>
+                      <p className="mt-3 text-xs text-muted-foreground">
+                        Design included free · 50% deposit, 50% balance on initial project cost
+                      </p>
                     </div>
                   )}
                   <p className="mt-5 text-sm leading-relaxed text-muted-foreground">

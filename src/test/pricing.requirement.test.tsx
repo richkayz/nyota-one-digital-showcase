@@ -117,6 +117,11 @@ describe("Prices shown are only the ones the owner confirmed", () => {
     expect(result).toHaveTextContent("not a fixed quotation");
     expect(result).toHaveTextContent("Domain and email requirements are quoted separately");
     expect(result).not.toHaveTextContent("One-time project total");
+    expect(result).toHaveTextContent("Design included free");
+    expect(result).toHaveTextContent(
+      "Renewal matches the individually agreed starting package price",
+    );
+    expect(result).toHaveTextContent("Pay 50% before work and 50% before launch");
   });
   it("Business email shows UGX 100,000 for the first three addresses without a website or invented billing period", () => {
     render(<PriceTag price={pricing.email} />);
@@ -126,9 +131,40 @@ describe("Prices shown are only the ones the owner confirmed", () => {
     ).toBeInTheDocument();
     expect(screen.queryByText("per year")).not.toBeInTheDocument();
   });
-  it("A visitor sees website pricing without the retired annual subscription", () => {
+  it("A visitor sees free included design and the confirmed LAUNCH yearly renewal", () => {
     render(<PriceTag price={pricing.websites} />);
     expect(screen.getByText("UGX 120,000")).toBeInTheDocument();
-    expect(screen.queryByText("per year")).not.toBeInTheDocument();
+    expect(
+      screen.getByText(/Design included free.*renewal UGX 120,000 per year/),
+    ).toBeInTheDocument();
+  });
+  it("A LAUNCH visitor sees UGX 120,000 renewal and two UGX 60,000 payments without folding annual inbox costs into them", () => {
+    const result = quotation("LAUNCH", "Generic domain", "2");
+    const terms = within(result).getByRole("group", { name: "Renewal and payment terms" });
+    expect(terms).toHaveTextContent("UGX 120,000 per year");
+    expect(terms).toHaveTextContent("50% deposit · Before work startsUGX 60,000");
+    expect(terms).toHaveTextContent("50% balance · Before launchUGX 60,000");
+    expect(result).toHaveTextContent("UGX 100,000 per year");
+  });
+  it("A GROWTH visitor sees UGX 250,000 yearly renewal and two UGX 125,000 initial payments", () => {
+    const result = quotation("GROWTH");
+    const terms = within(result).getByRole("group", { name: "Renewal and payment terms" });
+    expect(terms).toHaveTextContent("UGX 250,000 per year");
+    expect(terms).toHaveTextContent("50% deposit · Before work startsUGX 125,000");
+    expect(terms).toHaveTextContent("50% balance · Before launchUGX 125,000");
+  });
+  it("A LAUNCH visitor choosing a Uganda domain pays two UGX 135,000 initial payments while renewal remains UGX 120,000", () => {
+    const result = quotation("LAUNCH", "Uganda domain");
+    const terms = within(result).getByRole("group", { name: "Renewal and payment terms" });
+    expect(terms).toHaveTextContent("UGX 120,000 per year");
+    expect(terms).toHaveTextContent("50% deposit · Before work startsUGX 135,000");
+    expect(terms).toHaveTextContent("50% balance · Before launchUGX 135,000");
+  });
+  it("A GROWTH visitor choosing a Uganda domain pays two UGX 200,000 initial payments while renewal remains UGX 250,000", () => {
+    const result = quotation("GROWTH", "Uganda domain");
+    const terms = within(result).getByRole("group", { name: "Renewal and payment terms" });
+    expect(terms).toHaveTextContent("UGX 250,000 per year");
+    expect(terms).toHaveTextContent("50% deposit · Before work startsUGX 200,000");
+    expect(terms).toHaveTextContent("50% balance · Before launchUGX 200,000");
   });
 });

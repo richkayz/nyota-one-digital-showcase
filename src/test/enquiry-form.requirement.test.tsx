@@ -112,4 +112,22 @@ describe("A visitor can send a project enquiry", () => {
     );
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
+  it("A visitor's attached project brief and separate commercial terms are submitted unchanged", async () => {
+    submit.mockResolvedValue({ ok: true });
+    const description =
+      "NyotaOne quotation\nPackage: LAUNCH\nOne-time project total: UGX 120,000\nWebsite package renewal (annual, separate): UGX 120,000 per year\nAdditional email charges (annual, separate): UGX 100,000 per year\nDeposit before work starts: UGX 60,000\nBalance before launch: UGX 60,000\nProject brief\nPreferred pages: Home, About, Contact\nContent: Partly ready\nLogo: Logo available\nPreferred launch date: 2027-03-01 (subject to agreement)";
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <EnquiryForm initialDescription={description} initialService="Website and business email" />
+      </QueryClientProvider>,
+    );
+    fireEvent.change(screen.getByLabelText("Full name"), { target: { value: "Alex Morgan" } });
+    fireEvent.change(screen.getByLabelText("Email address"), {
+      target: { value: "alex@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText("Country"), { target: { value: "Uganda" } });
+    send();
+    expect(await screen.findByRole("status")).toHaveTextContent("Your enquiry has been sent");
+    expect(submit).toHaveBeenCalledWith({ data: expect.objectContaining({ description }) });
+  });
 });

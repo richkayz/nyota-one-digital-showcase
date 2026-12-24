@@ -108,4 +108,75 @@ describe("Visitors can create a detailed quotation from a few selections without
     expect(result).toHaveTextContent("UGX 100,000");
     expect(result).not.toHaveTextContent("UGX 400,000");
   });
+  it("A visitor can attach pages, content, logo and deadline to Contact, WhatsApp and email without changing their quote", () => {
+    begin();
+    finish();
+    fireEvent.click(screen.getByRole("button", { name: "Add a guided project brief" }));
+    fireEvent.change(screen.getByLabelText("Which pages do you have in mind?"), {
+      target: { value: "Home, About, Contact" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Continue brief" }));
+    fireEvent.click(screen.getByRole("button", { name: "Partly ready" }));
+    fireEvent.click(screen.getByRole("button", { name: "Logo available" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continue brief" }));
+    fireEvent.change(screen.getByLabelText("Preferred launch date"), {
+      target: { value: "2027-03-01" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Continue brief" }));
+    fireEvent.click(screen.getByRole("button", { name: "Attach brief to my enquiry" }));
+    const contact =
+      new URL(
+        screen.getByRole("link", { name: "Request This Quote" }).getAttribute("href") ?? "",
+        "http://localhost",
+      ).searchParams.get("quotation") ?? "";
+    const whatsapp = new URL(
+      screen.getByRole("link", { name: "Continue on WhatsApp" }).getAttribute("href") ?? "",
+    ).searchParams.get("text");
+    const email = new URLSearchParams(
+      (
+        screen.getByRole("link", { name: "Send Enquiry by Email" }).getAttribute("href") ?? ""
+      ).split("?")[1],
+    ).get("body");
+    expect(whatsapp).toBe(contact);
+    expect(email).toBe(contact);
+    expect(contact).toContain("Preferred pages: Home, About, Contact");
+    expect(contact).toContain("Content: Partly ready");
+    expect(contact).toContain("Logo: Logo available");
+    expect(contact).toContain("2027-03-01 (subject to agreement)");
+    expect(contact).toContain("One-time project total: UGX 270,000");
+    expect(contact).toContain("Website package renewal (annual, separate): UGX 120,000 per year");
+    expect(contact).toContain(
+      "Deposit before work starts (50% of one-time project total): UGX 135,000",
+    );
+    expect(contact).toContain("Balance before launch (50% of one-time project total): UGX 135,000");
+    expect(contact.length).toBeLessThanOrEqual(2400);
+    fireEvent.click(screen.getByRole("button", { name: "Edit selections" }));
+    finish();
+    expect(screen.getByRole("button", { name: "Remove attached brief" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Add a guided project brief" }));
+    expect(screen.getByLabelText("Which pages do you have in mind?")).toHaveValue(
+      "Home, About, Contact",
+    );
+    fireEvent.change(screen.getByLabelText("Which pages do you have in mind?"), {
+      target: { value: "Home, Services" },
+    });
+    expect(
+      decodeURIComponent(
+        screen.getByRole("link", { name: "Request This Quote" }).getAttribute("href") ?? "",
+      ),
+    ).not.toContain("Project brief");
+  });
+  it("A visitor can skip the optional project brief and still request a quotation", () => {
+    begin();
+    finish();
+    expect(screen.getByRole("link", { name: "Request This Quote" })).toHaveAttribute(
+      "href",
+      expect.stringContaining("/contact?"),
+    );
+    expect(
+      decodeURIComponent(
+        screen.getByRole("link", { name: "Request This Quote" }).getAttribute("href") ?? "",
+      ),
+    ).not.toContain("Project brief");
+  });
 });
