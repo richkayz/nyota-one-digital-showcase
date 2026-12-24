@@ -56,8 +56,8 @@ export function SiteHeader() {
             </nav>
 
             <Button asChild className="h-11 px-4.5 sm:px-5">
-              <Link to="/contact">
-                Start a Project
+              <Link to="/contact" hash="quotation">
+                Get a Quote
                 <ArrowUpRight className="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
               </Link>
             </Button>

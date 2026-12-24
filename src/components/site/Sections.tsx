@@ -169,7 +169,7 @@ export function PricingSection() {
             intro="Starting prices, not fixed packages. Your final price depends on your project and is confirmed in a quotation before any work begins."
           />
           <Reveal delay={120} className="mt-9">
-            <ArrowButton to="/contact">Request a Quote</ArrowButton>
+            <ArrowButton to="/contact" hash="quotation">Get an Instant Quote</ArrowButton>
           </Reveal>
         </div>
 

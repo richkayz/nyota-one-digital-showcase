@@ -3,12 +3,13 @@ import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 
 import { PageHero } from "@/components/site/Bits";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
+import { QuotationBuilder } from "@/components/site/QuotationBuilder";
 import { Reveal } from "@/components/site/Reveal";
 import { contact, whatsappUrl } from "@/config/site";
 
 const title = "Contact NyotaOne — Start your project";
 const description =
-  "Have something ambitious in mind? Tell NyotaOne about your website or business email project, or reach us on WhatsApp and email.";
+  "Generate an instant starting-price quotation for your website or business email project, or contact NyotaOne with a project enquiry.";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -39,10 +40,12 @@ function Contact() {
             Have something ambitious in mind? <em>Let's build it.</em>
           </>
         }
-        intro="Tell us about your project and we'll come back with next steps and a quotation."
+        intro="Get a quotation estimate in a few clicks. No message or call needed — or tell us more using the enquiry form below."
       />
 
-      <section className="bg-background">
+      <QuotationBuilder />
+
+      <section className="bg-background pt-16">
         <div className="shell grid gap-8 pb-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10 lg:pb-28">
           <div className="-mx-2 rounded-[2rem] bg-card p-6 shadow-lift sm:mx-0 sm:p-10 lg:rounded-[2.5rem] lg:p-14">
             <h2 className="display text-4xl sm:text-5xl">Project enquiry</h2>

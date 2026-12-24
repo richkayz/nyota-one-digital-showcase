@@ -1,10 +1,34 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { PriceTag } from "@/components/site/Sections";
+import { QuotationBuilder } from "@/components/site/QuotationBuilder";
 import { pricing } from "@/config/site";
 
 describe("Prices shown are only the ones the owner confirmed", () => {
+  it("A visitor selecting website extras sees only the confirmed starting price and no invented payable total", () => {
+    render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("radio", { name: "6+ pages" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Online payments" }));
+    fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
+    expect(screen.getByRole("region", { name: "Your quotation draft" })).toHaveTextContent(
+      "UGX 120,000",
+    );
+    expect(screen.getByText(/Exact total unavailable/)).toBeInTheDocument();
+    expect(screen.getByText(/selected features are not priced here/)).toBeInTheDocument();
+  });
+
+  it("A visitor requesting more than three email addresses is told extra addresses are not priced", () => {
+    render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("radio", { name: "Professional Business Email" }));
+    fireEvent.click(screen.getByRole("radio", { name: "More than 3 email addresses" }));
+    fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
+    expect(screen.getByRole("region", { name: "Your quotation draft" })).toHaveTextContent(
+      "UGX 100,000",
+    );
+    expect(screen.getByText(/Additional addresses are not priced here/)).toBeInTheDocument();
+  });
+
   it("Website design starts from UGX 120,000", () => {
     render(<PriceTag price={pricing.websites} />);
 

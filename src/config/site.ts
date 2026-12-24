@@ -16,7 +16,7 @@ export const pricing: { websites: Price; email: Price } = {
   websites: {
     ugx: 120_000,
     usd: null,
-    note: "Quoted per project, based on pages, features and content.",
+    note: "Includes Home, Contact and About pages, a domain name and one custom email address.",
   },
   email: {
     ugx: 100_000,
