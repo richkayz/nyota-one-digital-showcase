@@ -5,6 +5,14 @@ import { PriceTag } from "@/components/site/Sections";
 import { pricing } from "@/config/site";
 
 describe("Prices shown are only the ones the owner confirmed", () => {
+  it("Website design starts from UGX 120,000", () => {
+    render(<PriceTag price={pricing.websites} />);
+
+    expect(screen.getByText("Starting from")).toBeInTheDocument();
+    expect(screen.getByText("UGX 120,000")).toBeInTheDocument();
+    expect(screen.queryByText("On request")).not.toBeInTheDocument();
+  });
+
   it("Business email starts from UGX 100,000 for the first 3 email addresses without a website", () => {
     render(<PriceTag price={pricing.email} />);
 

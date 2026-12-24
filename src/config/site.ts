@@ -14,7 +14,7 @@ export type Price = {
 
 export const pricing: { websites: Price; email: Price } = {
   websites: {
-    ugx: null,
+    ugx: 120_000,
     usd: null,
     note: "Quoted per project, based on pages, features and content.",
   },
