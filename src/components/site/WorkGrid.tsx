@@ -36,7 +36,7 @@ function ProjectTile({ project, onOpen }: { project: Project; onOpen: () => void
     <article
       className={cn(
         project.theme,
-        "group relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-concept-soft text-concept-ink transition-transform duration-700 ease-out-expo hover:-translate-y-1.5 lg:rounded-[2.5rem]",
+        "group relative flex h-full flex-col overflow-hidden rounded-sm bg-concept-soft text-concept-ink transition-transform duration-700 ease-out-expo hover:-translate-y-1.5 lg:rounded-sm",
       )}
     >
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 p-6 sm:p-9">
@@ -94,10 +94,27 @@ const spans = [
  */
 export function WorkGrid({ limit, swipe }: { limit?: number; swipe?: boolean }) {
   const [active, setActive] = useState<Project | null>(null);
-  const shown = limit ? projects.slice(0, limit) : projects;
+  const [style, setStyle] = useState("All");
+  const filtered = style === "All" ? projects : projects.filter((item) => item.industry === style);
+  const shown = limit ? filtered.slice(0, limit) : filtered;
 
   return (
     <>
+      {!limit && (
+        <div role="group" aria-label="Explore website styles" className="mb-8 flex flex-wrap gap-2">
+          {["All", ...new Set(projects.map((item) => item.industry))].map((item) => (
+            <button
+              type="button"
+              key={item}
+              aria-pressed={style === item}
+              onClick={() => setStyle(item)}
+              className={`min-h-11 border px-4 py-2 text-sm font-semibold ${style === item ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-surface"}`}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      )}
       <div
         className={cn(
           "gap-5 lg:grid lg:grid-cols-12",
@@ -155,8 +172,8 @@ export function WorkGrid({ limit, swipe }: { limit?: number; swipe?: boolean }) 
                   </DialogDescription>
                 </DialogHeader>
                 <Button asChild size="xl" className="shrink-0">
-                  <Link to="/contact">
-                    Start a project like this
+                  <Link to="/pricing">
+                    Explore packages
                     <ArrowRight className="transition-transform duration-300 group-hover/btn:translate-x-1" />
                   </Link>
                 </Button>
@@ -173,8 +190,8 @@ export function ConceptNotice({ className }: { className?: string }) {
   return (
     <p className={cn("max-w-2xl text-sm leading-relaxed text-muted-foreground", className)}>
       <ConceptBadge className="mr-3 mb-2" />
-      Design concepts created by NyotaOne to demonstrate our approach. Client projects will be
-      added as they launch.
+      Design concepts created by NyotaOne to demonstrate our approach. Client projects will be added
+      as they launch.
     </p>
   );
 }

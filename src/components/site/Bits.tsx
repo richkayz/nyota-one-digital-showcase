@@ -82,7 +82,7 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden bg-background">
       <div aria-hidden="true" className="halo absolute inset-0" />
-      <Constellation className="pointer-events-none absolute top-20 -right-24 w-[26rem] text-gold sm:right-0 lg:top-28 lg:w-[34rem]" />
+
       <div className="shell relative pt-32 pb-14 lg:pt-52 lg:pb-24">
         <Eyebrow className="rise">{label}</Eyebrow>
         <h1
@@ -113,10 +113,10 @@ export function PageHero({
 export function CtaBand({
   title = (
     <>
-      Have something ambitious in mind? <em>Let's build it.</em>
+      Ready for your <em>next chapter?</em>
     </>
   ),
-  button = "Start Your Project",
+  button = "Find Your Package",
 }: {
   title?: ReactNode;
   button?: string;
@@ -124,7 +124,7 @@ export function CtaBand({
   return (
     <section className="bg-background px-3 pt-4 pb-16 sm:px-5 lg:pb-24">
       <Reveal>
-        <div className="dark relative mx-auto max-w-[96rem] overflow-hidden rounded-[2rem] bg-background text-foreground lg:rounded-[3rem]">
+        <div className="dark relative mx-auto max-w-[96rem] overflow-hidden bg-background text-foreground">
           <div aria-hidden="true" className="halo absolute inset-0 opacity-60" />
           <Constellation className="pointer-events-none absolute -right-10 bottom-0 w-[24rem] text-gold/60 lg:top-10 lg:right-10 lg:bottom-auto lg:w-[32rem]" />
           <div className="shell relative py-16 lg:py-28">
@@ -132,7 +132,7 @@ export function CtaBand({
               {title}
             </h2>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <ArrowButton to="/contact">{button}</ArrowButton>
+              <ArrowButton to="/pricing">{button}</ArrowButton>
               <Button asChild size="xl" variant="outline">
                 <a href={whatsappUrl} target="_blank" rel="noreferrer">
                   <MessageCircle aria-hidden="true" />

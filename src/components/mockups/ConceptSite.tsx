@@ -18,6 +18,7 @@ function Photo({
       width={1280}
       height={800}
       loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : "auto"}
       decoding="async"
       style={{ objectPosition: position ?? project.focus }}
       className={cn("size-full object-cover", className)}
@@ -32,7 +33,10 @@ function Strip({ project, count }: { project: Project; count: number }) {
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
     >
       {project.strip.slice(0, count).map((item, i) => (
-        <div key={item.label} className={cn("p-[1.6em]", i > 0 && "border-l border-concept-ink/15")}>
+        <div
+          key={item.label}
+          className={cn("p-[1.6em]", i > 0 && "border-l border-concept-ink/15")}
+        >
           <p className="text-[0.85em] font-semibold tracking-[0.18em] text-concept-accent uppercase">
             {item.label}
           </p>
@@ -74,7 +78,9 @@ export function ConceptDesktop({ project, eager }: Props) {
           </>
         )}
         <div className="relative flex items-center justify-between px-[3em] py-[1.8em]">
-          <span className="font-concept text-[1.45em] font-bold tracking-tight">{project.name}</span>
+          <span className="font-concept text-[1.45em] font-bold tracking-tight">
+            {project.name}
+          </span>
           <div className="flex items-center gap-[2.2em] text-[1em] font-medium">
             {project.nav.map((item) => (
               <span key={item} className="opacity-80">
@@ -173,7 +179,9 @@ export function ConceptMobile({ project, eager }: Props) {
     >
       <div className="flex size-full flex-col text-[4.1cqw]">
         <div className="flex items-center justify-between px-[1.4em] pt-[2.6em] pb-[1em]">
-          <span className="font-concept text-[1.15em] font-bold tracking-tight">{project.name}</span>
+          <span className="font-concept text-[1.15em] font-bold tracking-tight">
+            {project.name}
+          </span>
           <Menu className="size-[1.5em]" />
         </div>
         <div className="mx-[1.4em] aspect-[4/3] overflow-hidden bg-concept-soft">

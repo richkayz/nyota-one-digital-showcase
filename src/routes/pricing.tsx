@@ -4,7 +4,7 @@ import { QuotationBuilder } from "@/components/site/QuotationBuilder";
 
 const title = "Pricing — Your instant NyotaOne quotation";
 const description =
-  "Choose your service, personalise your scope and get a detailed NyotaOne quotation. Annual starter websites from UGX 120,000 with website design included free.";
+  "Choose LAUNCH, GROWTH or BESPOKE. Get a detailed website quotation with domain options and annual additional-email charges shown separately.";
 
 export const Route = createFileRoute("/pricing")({
   head: () => ({

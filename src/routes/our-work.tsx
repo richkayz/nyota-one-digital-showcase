@@ -28,10 +28,10 @@ function OurWork() {
         label="Our work"
         title={
           <>
-            Good work <em>speaks for itself.</em>
+            Ideas made <em>tangible.</em>
           </>
         }
-        intro="Six directions for six very different organisations. Tap any project for a closer look."
+        intro="Explore different directions for different ambitions. Open a concept to see its desktop and mobile experience."
       />
       <section className="bg-background">
         <div className="shell pb-20 lg:pb-28">

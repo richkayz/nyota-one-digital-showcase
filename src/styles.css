@@ -33,7 +33,7 @@
 
 @theme {
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-display: "DM Sans", "Manrope", ui-sans-serif, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -96,9 +96,9 @@
 .light {
   color-scheme: light;
   --radius: 0.75rem;
-  --background: oklch(0.975 0.011 86);
-  --foreground: oklch(0.19 0.045 258);
-  --surface: oklch(0.945 0.02 86);
+  --background: oklch(0.977 0.006 85);
+  --foreground: oklch(0.21 0.027 265);
+  --surface: oklch(0.943 0.012 85);
   --card: oklch(0.995 0.004 86);
   --card-foreground: oklch(0.19 0.045 258);
   --popover: var(--card);
@@ -108,7 +108,7 @@
   /* Gold as a fill or decoration; the same in light and dark. */
   --gold: oklch(0.79 0.085 82);
   /* Gold dark enough to read as text on ivory. */
-  --brand: oklch(0.49 0.075 75);
+  --brand: oklch(0.47 0.056 74);
   --secondary: oklch(0.945 0.02 86);
   --secondary-foreground: oklch(0.19 0.045 258);
   --muted: oklch(0.945 0.02 86);
@@ -250,15 +250,17 @@
   /* Serif headline. Wrap a word in <em> to set it in gold italic. */
   .display {
     font-family: var(--font-display);
-    font-weight: 400;
-    line-height: 1.02;
-    letter-spacing: -0.025em;
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.055em;
     /* A mid optical size keeps the hairlines visible at headline sizes. */
     font-variation-settings: "opsz" 40;
   }
   .display em {
+    font-family: "Fraunces", Georgia, serif;
     font-style: italic;
-    font-weight: 300;
+    font-weight: 400;
+    letter-spacing: -0.04em;
     color: var(--brand);
   }
 }
@@ -291,19 +293,9 @@
   }
 }
 
-/* Soft gold light falling from the top right of a section. */
+/* Restrained editorial paper, rather than decorative gradients. */
 @utility halo {
-  background-image:
-    radial-gradient(
-      55% 60% at 88% 0%,
-      color-mix(in oklab, var(--gold) 38%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      40% 45% at 0% 100%,
-      color-mix(in oklab, var(--gold) 16%, transparent),
-      transparent 70%
-    );
+  background-image: none;
 }
 
 @utility no-scrollbar {
@@ -424,5 +416,54 @@
   .reveal[data-reveal="hidden"] {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* An editorial studio: deliberate lines and large previews, not repeated cards. */
+.quote-workspace {
+  border-radius: 0.35rem;
+}
+.quote-orbit {
+  position: absolute;
+  width: 34rem;
+  height: 34rem;
+  border: 1px solid color-mix(in oklab, var(--brand) 20%, transparent);
+  border-radius: 50%;
+  right: -22rem;
+  bottom: -18rem;
+  box-shadow:
+    0 0 0 4rem color-mix(in oklab, var(--brand) 4%, transparent),
+    0 0 0 8rem color-mix(in oklab, var(--brand) 3%, transparent);
+}
+.studio-stage {
+  isolation: isolate;
+}
+.email-studio {
+  background: var(--surface);
+}
+.concept-travel {
+  --c-bg: oklch(0.24 0.035 90);
+  --c-ink: oklch(0.98 0.008 85);
+  --c-accent: oklch(0.84 0.065 85);
+  --c-accent-ink: oklch(0.24 0.035 90);
+  --c-soft: oklch(0.31 0.036 90);
+  --concept-font: "Fraunces", Georgia, serif;
+}
+.package-choice {
+  border-radius: 0.2rem;
+}
+@media (max-width: 40rem) {
+  .package-choice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .package-choice > div:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    gap: 1rem;
+  }
+  .package-choice > div:last-child > span {
+    margin-top: 0;
   }
 }

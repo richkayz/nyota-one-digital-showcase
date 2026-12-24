@@ -18,8 +18,7 @@ export const pricing: { websites: Price; email: Price } = {
   websites: {
     ugx: 120_000,
     usd: null,
-    billingLabel: "per year",
-    note: "Annual starter package: website design included free, Home, Contact and About pages, WhatsApp contact, a .com, .org or .info domain and one custom email address. UGX 120,000 every year, or UGX 250,000 every year with a Uganda domain. No advanced features included.",
+    note: "LAUNCH: a static business website, one custom business email address and a generic domain included. Website package cost is one-time; additional inboxes are charged annually.",
   },
   email: {
     ugx: 100_000,
@@ -53,8 +52,8 @@ export const socials: { label: string; href: string | null }[] = [
 export const websiteServices = [
   "Business websites",
   "Corporate websites",
-  "School websites",
-  "NGO and organisation websites",
+  "Travel and tourism websites",
+  "Blogs and content-driven websites",
   "Personal portfolio websites",
   "E-commerce websites",
   "Custom web applications",
@@ -69,7 +68,7 @@ export const emailServices = [
   "Migration and technical support",
 ];
 
-export const emailExamples = ["hello", "info", "accounts", "firstname"];
+export const emailExamples = ["info", "sales", "support"];
 
 export const audiences = [
   "Small and medium-sized businesses",

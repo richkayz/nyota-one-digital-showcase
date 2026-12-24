@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { z } from "zod";
 import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
 
 import { PageHero } from "@/components/site/Bits";
@@ -11,6 +12,7 @@ const description =
   "Contact NyotaOne about your website or professional business email project. Send an enquiry, chat on WhatsApp or reach us by email.";
 
 export const Route = createFileRoute("/contact")({
+  validateSearch: z.object({ quotation: z.string().optional(), service: z.string().optional() }),
   head: () => ({
     meta: [
       { title },
@@ -30,6 +32,7 @@ const channelIcon =
   "grid size-12 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground";
 
 function Contact() {
+  const { quotation, service } = Route.useSearch();
   return (
     <>
       <PageHero
@@ -48,7 +51,11 @@ function Contact() {
             <h2 className="display text-4xl sm:text-5xl">Project enquiry</h2>
             <p className="mt-3 text-muted-foreground">Fields marked optional can be left empty.</p>
             <div className="mt-9">
-              <EnquiryForm />
+              <EnquiryForm
+                key={`${quotation ?? ""}-${service ?? ""}`}
+                initialDescription={(quotation ?? "").slice(0, 2400)}
+                initialService={service ?? ""}
+              />
             </div>
           </div>
 

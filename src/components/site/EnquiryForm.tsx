@@ -37,7 +37,10 @@ function FieldShell({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="flex items-baseline justify-between gap-3 text-sm font-semibold">
+      <label
+        htmlFor={id}
+        className="flex items-baseline justify-between gap-3 text-sm font-semibold"
+      >
         {label}
         {optional && <span className="text-xs font-normal text-muted-foreground">Optional</span>}
       </label>
@@ -52,9 +55,19 @@ function FieldShell({
 }
 
 /** Project enquiry form. Shows success only after the enquiry has been saved. */
-export function EnquiryForm() {
+export function EnquiryForm({
+  initialDescription = "",
+  initialService = "",
+}: {
+  initialDescription?: string;
+  initialService?: string;
+}) {
   const uid = useId();
-  const [values, setValues] = useState<EnquiryInput>(emptyEnquiry);
+  const [values, setValues] = useState<EnquiryInput>({
+    ...emptyEnquiry,
+    description: initialDescription,
+    service: (serviceOptions as readonly string[]).includes(initialService) ? initialService : "",
+  });
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
   const submit = useServerFn(submitEnquiry);
@@ -99,9 +112,7 @@ export function EnquiryForm() {
     return (
       <div role="status" className="rounded-3xl border border-brand bg-background p-8 sm:p-12">
         <CircleCheck className="size-10 text-brand" aria-hidden="true" />
-        <h2 className="display mt-6 text-4xl">
-          Thank you. Your enquiry has been sent.
-        </h2>
+        <h2 className="display mt-6 text-4xl">Thank you. Your enquiry has been sent.</h2>
         <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
           We've received your project details and will reply to the email address you gave us.
         </p>
@@ -147,6 +158,14 @@ export function EnquiryForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-7" aria-label="Project enquiry">
+      {initialDescription && (
+        <div className="border-l-2 border-brand bg-surface p-5 text-sm">
+          <p className="font-semibold">Your quotation is attached below.</p>
+          <p className="mt-2 text-muted-foreground">
+            Add your contact details. You don’t need to explain your selections again.
+          </p>
+        </div>
+      )}
       <div className="grid gap-7 sm:grid-cols-2">
         {input("fullName", "Full name", { autoComplete: "name" })}
         {input("organisation", "Business or organisation", {

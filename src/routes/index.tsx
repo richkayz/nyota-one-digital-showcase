@@ -3,13 +3,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowButton, CtaBand, SectionHeading } from "@/components/site/Bits";
 import { Hero, TrustStrip } from "@/components/site/Hero";
 import { Reveal } from "@/components/site/Reveal";
-import { ProcessSection, WhySection } from "@/components/site/Sections";
+import { PricingSection, WhySection } from "@/components/site/Sections";
 import { ServiceChapters } from "@/components/site/Services";
 import { ConceptNotice, WorkGrid } from "@/components/site/WorkGrid";
 
 const title = "NyotaOne — Website design & professional business email";
 const description =
-  "Websites that make you shine. NyotaOne designs exceptional websites and professional business email identities for ambitious businesses, organisations and individuals.";
+  "Your business deserves a better digital presence. Professional website design and business email, with clear LAUNCH, GROWTH and BESPOKE packages.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -41,7 +41,9 @@ function Index() {
               label="Our work"
               title={
                 <>
-                  Good work <em>speaks for itself.</em>
+                  Different businesses.
+                  <br />
+                  <em>Distinctive possibilities.</em>
                 </>
               }
             />
@@ -53,7 +55,7 @@ function Index() {
           </div>
           <ConceptNotice className="mt-7" />
           <div className="mt-10 lg:mt-14">
-            <WorkGrid limit={4} swipe />
+            <WorkGrid limit={3} swipe />
           </div>
           <div className="mt-8 lg:hidden">
             <ArrowButton to="/our-work" variant="outline" className="w-full">
@@ -64,7 +66,7 @@ function Index() {
       </section>
 
       <WhySection />
-      <ProcessSection />
+      <PricingSection />
       <CtaBand />
     </>
   );

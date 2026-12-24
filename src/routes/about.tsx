@@ -71,7 +71,7 @@ function About() {
                 Built for ambition, <em>wherever it starts.</em>
               </>
             }
-            intro="Uganda is home, and our clients are everywhere."
+            intro="For businesses with a clear ambition, in Uganda and beyond."
           />
           <ul className="mt-12 flex flex-wrap gap-x-3 gap-y-3 lg:mt-16">
             {audiences.map((audience, index) => (

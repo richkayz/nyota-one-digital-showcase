@@ -1,113 +1,134 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-
-import { PriceTag } from "@/components/site/Sections";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { QuotationBuilder } from "@/components/site/QuotationBuilder";
+import { PriceTag } from "@/components/site/Sections";
 import { pricing } from "@/config/site";
-
+vi.mock("@tanstack/react-router", () => ({
+  Link: ({
+    to,
+    search,
+    children,
+    ...props
+  }: {
+    to: string;
+    search?: unknown;
+    children: React.ReactNode;
+  }) => (
+    <a
+      href={`${to}${search ? `?${new URLSearchParams(search as Record<string, string>)}` : ""}`}
+      {...props}
+    >
+      {children}
+    </a>
+  ),
+}));
+function quotation(name: string, domain = "Generic domain", additional = "0") {
+  render(<QuotationBuilder />);
+  fireEvent.click(screen.getByRole("radio", { name }));
+  fireEvent.click(screen.getByRole("radio", { name: domain }));
+  fireEvent.change(screen.getByLabelText("Additional email accounts"), {
+    target: { value: additional },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Reveal my quotation" }));
+  return screen.getByRole("region", { name: "Your quotation" });
+}
 describe("Prices shown are only the ones the owner confirmed", () => {
-  it.each([".com", ".org", ".info"])(
-    "A visitor choosing a %s domain sees the UGX 120,000 basic starter price",
-    (domain) => {
-      render(<QuotationBuilder />);
-      fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-      fireEvent.click(screen.getByRole("radio", { name: domain }));
-      fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
-      const quotation = screen.getByRole("region", { name: "Your quotation" });
-      expect(quotation).toHaveTextContent(`Domain name: ${domain}`);
-      expect(quotation).toHaveTextContent("Annual subscription total");
-      expect(quotation).toHaveTextContent("UGX 120,000");
-      expect(quotation).toHaveTextContent("per year");
-      expect(quotation).toHaveTextContent("Website design included free");
-      expect(quotation).toHaveTextContent("same package price applies every year");
-      expect(quotation).not.toHaveTextContent("UGX 250,000");
-    },
-  );
-
-  it("A visitor choosing a Uganda domain sees UGX 250,000 including the domain, not UGX 270,000", () => {
+  it("A visitor choosing LAUNCH and an included generic domain sees a one-time total of UGX 120,000", () => {
+    const result = quotation("LAUNCH");
+    expect(result).toHaveTextContent("UGX 120,000");
+    expect(result).toHaveTextContent("One-time project total");
+    expect(result).toHaveTextContent("Included email accounts1");
+    expect(result).not.toHaveTextContent("UGX 150,000");
+  });
+  it("A visitor choosing LAUNCH and a Uganda domain sees a one-time total of UGX 270,000", () => {
+    const result = quotation("LAUNCH", "Uganda domain");
+    expect(result).toHaveTextContent("UGX 270,000");
+    expect(result).toHaveTextContent("Domain additional chargeUGX 150,000");
+  });
+  it("A visitor choosing GROWTH and an included generic domain sees a one-time total of UGX 250,000", () => {
+    const result = quotation("GROWTH");
+    expect(result).toHaveTextContent("UGX 250,000");
+    expect(result).toHaveTextContent("Included email accounts3");
+    expect(result).toHaveTextContent("UGX 0 per year");
+  });
+  it("A visitor choosing GROWTH and a Uganda domain sees a one-time total of UGX 400,000", () => {
+    const result = quotation("GROWTH", "Uganda domain");
+    expect(result).toHaveTextContent("UGX 400,000");
+  });
+  it("A visitor requesting 48 additional LAUNCH inboxes has 49 total accounts and pays UGX 2,400,000 annually", () => {
+    const result = quotation("LAUNCH", "Generic domain", "48");
+    expect(result).toHaveTextContent("Total email accounts49");
+    expect(result).toHaveTextContent("Annual rate per additional inboxUGX 50,000 / year");
+    expect(result).toHaveTextContent("UGX 2,400,000 per year");
+    expect(result).toHaveTextContent("One-time project totalUGX 120,000");
+  });
+  it("A visitor requesting 49 additional LAUNCH inboxes has 50 total accounts and pays UGX 1,470,000 annually", () => {
+    const result = quotation("LAUNCH", "Generic domain", "49");
+    expect(result).toHaveTextContent("Total email accounts50");
+    expect(result).toHaveTextContent("Annual rate per additional inboxUGX 30,000 / year");
+    expect(result).toHaveTextContent("UGX 1,470,000 per year");
+    expect(result).toHaveTextContent("One-time project totalUGX 120,000");
+  });
+  it("A visitor requesting 46 additional GROWTH inboxes has 49 total accounts and pays UGX 2,300,000 annually", () => {
+    const result = quotation("GROWTH", "Generic domain", "46");
+    expect(result).toHaveTextContent("Total email accounts49");
+    expect(result).toHaveTextContent("UGX 2,300,000 per year");
+  });
+  it("A visitor requesting 47 additional GROWTH inboxes has 50 total accounts and pays UGX 1,410,000 annually", () => {
+    const result = quotation("GROWTH", "Generic domain", "47");
+    expect(result).toHaveTextContent("Total email accounts50");
+    expect(result).toHaveTextContent("UGX 1,410,000 per year");
+    expect(result).toHaveTextContent("One-time project totalUGX 250,000");
+  });
+  it("A visitor requesting 52 total GROWTH inboxes pays only for the 49 additional inboxes at the bulk rate", () => {
+    const result = quotation("GROWTH", "Generic domain", "49");
+    expect(result).toHaveTextContent("Total email accounts52");
+    expect(result).toHaveTextContent("UGX 1,470,000 per year");
+  });
+  it("A visitor cannot continue with negative additional inboxes", () => {
     render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("radio", { name: "LAUNCH" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Generic domain" }));
+    fireEvent.change(screen.getByLabelText("Additional email accounts"), {
+      target: { value: "-1" },
+    });
+    expect(screen.getByRole("button", { name: "Reveal my quotation" })).toBeDisabled();
+    expect(screen.getByRole("alert")).toHaveTextContent("whole number");
+  });
+  it("A visitor cannot continue with fractional additional inboxes", () => {
+    render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("radio", { name: "GROWTH" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Generic domain" }));
+    fireEvent.change(screen.getByLabelText("Additional email accounts"), {
+      target: { value: "1.5" },
+    });
+    expect(screen.getByRole("button", { name: "Reveal my quotation" })).toBeDisabled();
+  });
+  it("A visitor choosing BESPOKE receives a scope request instead of an invented payable total", () => {
+    render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("radio", { name: "BESPOKE" }));
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    fireEvent.click(screen.getByRole("radio", { name: "Uganda domain" }));
-    fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
-    const quotation = screen.getByRole("region", { name: "Your quotation" });
-    expect(quotation).toHaveTextContent("Annual subscription total");
-    expect(quotation).toHaveTextContent("UGX 250,000");
-    expect(quotation).toHaveTextContent("per year");
-    expect(quotation).toHaveTextContent("Website design included free");
-    expect(quotation).toHaveTextContent("same package price applies every year");
-    expect(quotation).not.toHaveTextContent("UGX 270,000");
-    expect(quotation).toHaveTextContent("WhatsApp contact");
+    fireEvent.change(screen.getByLabelText("Project requirements"), {
+      target: { value: "A content platform with a blog and member accounts." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Review custom request" }));
+    const result = screen.getByRole("region", { name: "Your quotation" });
+    expect(result).toHaveTextContent("Starting from UGX 400,000");
+    expect(result).toHaveTextContent("not a fixed quotation");
+    expect(result).toHaveTextContent("Domain and email requirements are quoted separately");
+    expect(result).not.toHaveTextContent("One-time project total");
   });
-
-  it("A visitor returning from a custom website to the basic starter has no advanced features in their starter quotation", () => {
-    render(<QuotationBuilder />);
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    fireEvent.click(screen.getByRole("radio", { name: "Custom website" }));
-    fireEvent.click(screen.getByRole("radio", { name: "6+ pages" }));
-    fireEvent.click(screen.getByRole("checkbox", { name: "Online payments" }));
-    fireEvent.click(screen.getByRole("radio", { name: "Basic online presence" }));
-    fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
-    const quotation = screen.getByRole("region", { name: "Your quotation" });
-    expect(quotation).toHaveTextContent("Annual subscription total");
-    expect(quotation).toHaveTextContent("3 pages: Home, Contact, About");
-    expect(quotation).not.toHaveTextContent("Online payments");
-    expect(quotation).not.toHaveTextContent("6+ pages");
-  });
-
-  it("A visitor selecting website extras sees only the confirmed starting price and no invented payable total", () => {
-    render(<QuotationBuilder />);
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    fireEvent.click(screen.getByRole("radio", { name: "Custom website" }));
-    fireEvent.click(screen.getByRole("radio", { name: "6+ pages" }));
-    fireEvent.click(screen.getByRole("checkbox", { name: "Online payments" }));
-    fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
-    expect(screen.getByRole("region", { name: "Your quotation" })).toHaveTextContent("UGX 120,000");
-    expect(screen.getByText(/Exact total unavailable/)).toBeInTheDocument();
-    expect(screen.getByText(/selected features are not priced here/)).toBeInTheDocument();
-  });
-
-  it("A visitor requesting more than three email addresses is told extra addresses are not priced", () => {
-    render(<QuotationBuilder />);
-    fireEvent.click(screen.getByRole("radio", { name: "Professional Business Email" }));
-    fireEvent.click(screen.getByRole("radio", { name: "More than 3 email addresses" }));
-    fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
-    expect(screen.getByRole("region", { name: "Your quotation" })).toHaveTextContent("UGX 100,000");
-    expect(screen.getByText(/Additional addresses are not priced here/)).toBeInTheDocument();
-  });
-
-  it("Website design starts from UGX 120,000", () => {
-    render(<PriceTag price={pricing.websites} />);
-
-    expect(screen.getByText("Starting from")).toBeInTheDocument();
-    expect(screen.getByText("UGX 120,000")).toBeInTheDocument();
-    expect(screen.getByText("per year")).toBeInTheDocument();
-    expect(screen.getByText(/website design included free/)).toBeInTheDocument();
-    expect(screen.queryByText("On request")).not.toBeInTheDocument();
-  });
-
-  it("Business email starts from UGX 100,000 for the first 3 email addresses without a website", () => {
+  it("Business email shows UGX 100,000 for the first three addresses without a website or invented billing period", () => {
     render(<PriceTag price={pricing.email} />);
-
-    expect(screen.getByText("Starting from")).toBeInTheDocument();
     expect(screen.getByText("UGX 100,000")).toBeInTheDocument();
     expect(
       screen.getByText("For the first 3 email addresses, without a website."),
     ).toBeInTheDocument();
+    expect(screen.queryByText("per year")).not.toBeInTheDocument();
   });
-
-  it("A service with no confirmed price shows on request instead of a number", () => {
-    render(<PriceTag price={{ ugx: null, usd: null, note: "Quoted per project." }} />);
-
-    expect(screen.getByText("On request")).toBeInTheDocument();
-    expect(screen.queryByText(/UGX|US\$/)).not.toBeInTheDocument();
-  });
-
-  it("A dollar price appears beside the shilling price only when one is set", () => {
-    const { unmount } = render(<PriceTag price={{ ugx: 100_000, usd: null, note: "Note." }} />);
-    expect(screen.queryByText(/US\$/)).not.toBeInTheDocument();
-    unmount();
-
-    render(<PriceTag price={{ ugx: 100_000, usd: 30, note: "Note." }} />);
-    expect(screen.getByText("or from US$30")).toBeInTheDocument();
+  it("A visitor sees website pricing without the retired annual subscription", () => {
+    render(<PriceTag price={pricing.websites} />);
+    expect(screen.getByText("UGX 120,000")).toBeInTheDocument();
+    expect(screen.queryByText("per year")).not.toBeInTheDocument();
   });
 });

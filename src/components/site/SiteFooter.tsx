@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 
-import { brand, contact, socials, whatsappUrl } from "@/config/site";
+import { brand, contact, whatsappUrl } from "@/config/site";
 
 import { Logo } from "./Logo";
-import { Constellation } from "./Stars";
+import { ArrowButton } from "./Bits";
 
 const links = [
   { to: "/", label: "Home" },
@@ -21,16 +21,18 @@ const item =
 export function SiteFooter() {
   return (
     <footer className="dark relative overflow-hidden bg-background text-foreground">
-      <Constellation className="pointer-events-none absolute -top-6 -right-16 w-[30rem] text-gold/50 sm:right-0" />
       <div className="shell relative pt-16 pb-32 lg:pt-24 lg:pb-12">
-        <Link to="/" aria-label="NyotaOne home" className="inline-block">
-          <Logo large />
-        </Link>
+        <div className="flex flex-col justify-between gap-7 sm:flex-row sm:items-center">
+          <Link to="/" aria-label="NyotaOne home" className="inline-block">
+            <Logo />
+          </Link>
+          <p className="eyebrow text-brand">Your next chapter starts here.</p>
+        </div>
         <p className="display mt-10 max-w-4xl text-[2.6rem] sm:text-6xl lg:text-7xl">
           Thoughtfully designed. <em>Professionally built.</em>
         </p>
 
-        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-10 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-10 lg:grid-cols-4">
           <nav aria-label="Footer">
             <h2 className={heading}>Explore</h2>
             <ul className="mt-4">
@@ -77,22 +79,15 @@ export function SiteFooter() {
           </div>
 
           <div className="col-span-2 lg:col-span-1">
-            <h2 className={heading}>Social</h2>
-            <ul className="mt-4 flex flex-wrap gap-x-5">
-              {socials.map((social) => (
-                <li key={social.label}>
-                  {social.href ? (
-                    <a href={social.href} target="_blank" rel="noreferrer" className={item}>
-                      {social.label}
-                    </a>
-                  ) : (
-                    <span className="inline-block py-1.5 text-[15px] text-muted-foreground/70">
-                      {social.label}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <h2 className={heading}>A clear way forward</h2>
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              Choose your package. See your quotation. Build your next chapter.
+            </p>
+            <div className="mt-5">
+              <ArrowButton to="/pricing" variant="outline" size="lg">
+                Explore Pricing
+              </ArrowButton>
+            </div>
           </div>
         </div>
 

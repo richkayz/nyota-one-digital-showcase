@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { packages } from "@/config/quotations";
 import { type Price, pricing, processSteps, values } from "@/config/site";
 import { formatUgx, formatUsd } from "@/lib/format-price";
 import { cn } from "@/lib/utils";
@@ -12,15 +13,17 @@ import { Constellation } from "./Stars";
 export function WhySection() {
   return (
     <section className="bg-background px-3 py-4 sm:px-5">
-      <div className="dark relative mx-auto max-w-[96rem] overflow-hidden rounded-[2rem] bg-background text-foreground lg:rounded-[3rem]">
+      <div className="dark relative mx-auto max-w-[96rem] overflow-hidden bg-background text-foreground">
         <Constellation className="pointer-events-none absolute -top-4 -right-20 w-[28rem] text-gold/50 lg:right-auto lg:bottom-10 lg:left-10 lg:top-auto" />
-        <div className="shell relative grid gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20 lg:py-32">
+        <div className="shell relative grid gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20 lg:py-20">
           <SectionHeading
             label="Why NyotaOne"
             className="lg:sticky lg:top-32 lg:self-start"
             title={
               <>
-                We don't just build websites. <em>We build digital confidence.</em>
+                Good design.
+                <br />
+                <em>Even better partnership.</em>
               </>
             }
           />
@@ -59,7 +62,7 @@ export function ProcessSection() {
 
   return (
     <section className="bg-background">
-      <div className="shell py-20 lg:py-32">
+      <div className="shell py-20 lg:py-24">
         <SectionHeading
           label="Our process"
           title={
@@ -154,13 +157,14 @@ export function PriceTag({ price }: { price: Price }) {
 
 /** Both starting prices side by side as a simple price list, with the way to a quotation. */
 export function PricingSection() {
-  const rows = [
-    { title: "Website Design & Development", price: pricing.websites },
-    { title: "Professional Business Email", price: pricing.email },
-  ];
+  const rows = packages.map((item) => ({
+    title: item.id,
+    price: { ugx: item.price, usd: null, note: item.description },
+    bespoke: item.id === "BESPOKE",
+  }));
   return (
     <section id="pricing" className="bg-surface">
-      <div className="shell grid gap-12 py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20 lg:py-32">
+      <div className="shell grid gap-12 py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20 lg:py-24">
         <div>
           <SectionHeading
             label="Pricing"
@@ -169,7 +173,7 @@ export function PricingSection() {
                 Clear from <em>the start.</em>
               </>
             }
-            intro="A simple annual website package with design included free. Custom projects receive their own quotation before any work begins."
+            intro="Three starting points. One clear way forward. Choose your package, domain and team inboxes — see your project cost and annual email charges separately."
           />
           <Reveal delay={120} className="mt-9">
             <ArrowButton to="/pricing">Get an Instant Quote</ArrowButton>
@@ -190,7 +194,7 @@ export function PricingSection() {
                         className="hidden min-w-6 flex-1 border-b border-dotted border-foreground/40 sm:block"
                       />
                       <p className="display text-4xl whitespace-nowrap sm:text-5xl">
-                        {amount && (
+                        {row.bespoke && (
                           <span className="eyebrow mr-3 align-middle text-muted-foreground">
                             from
                           </span>
@@ -198,11 +202,7 @@ export function PricingSection() {
                         {amount ?? "On request"}
                       </p>
                     </div>
-                    {amount && row.price.billingLabel && (
-                      <p className="mt-2 text-sm font-semibold text-brand">
-                        {row.price.billingLabel}
-                      </p>
-                    )}
+
                     {amount && <p className="mt-3 text-muted-foreground">{row.price.note}</p>}
                   </div>
                 </Reveal>

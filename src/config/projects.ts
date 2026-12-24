@@ -1,3 +1,4 @@
+import travel from "@/assets/concept-travel.jpg.asset.json";
 import corporate from "@/assets/concept-corporate.jpg.asset.json";
 import school from "@/assets/concept-school.jpg.asset.json";
 import ngo from "@/assets/concept-ngo.jpg.asset.json";
@@ -51,6 +52,28 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "safari",
+    name: "Nuru Journeys",
+    industry: "Travel & tourism",
+    description:
+      "A cinematic travel concept with destination stories, itinerary discovery and a clear enquiry path for tailor-made journeys.",
+    image: travel.url,
+    focus: "65% 50%",
+    theme: "concept-travel",
+    layout: "overlay",
+    domain: "nurujourneys.com",
+    nav: ["Destinations", "Journeys", "Our story"],
+    eyebrow: "East Africa, at your own pace",
+    headline: "Go beyond the familiar.",
+    sub: "Thoughtful journeys. Wild places. Stories you take home.",
+    cta: "Find your journey",
+    strip: [
+      { label: "Explore", text: "Places worth discovering" },
+      { label: "Experience", text: "Travel with intention" },
+      { label: "Plan", text: "Your journey, your way" },
+    ],
+  },
+  {
     id: "lakeside",
     name: "Lakeside Academy",
     industry: "School",
@@ -97,7 +120,7 @@ export const projects: Project[] = [
   {
     id: "amara",
     name: "Amara Nsubuga",
-    industry: "Personal brand",
+    industry: "Blogs & content",
     description:
       "An editorial personal site for a speaker and consultant, bringing talks, writing and booking enquiries into one distinctive home.",
     image: personal.url,
@@ -119,7 +142,7 @@ export const projects: Project[] = [
   {
     id: "rovers",
     name: "Crested Rovers FC",
-    industry: "Sports organisation",
+    industry: "Custom digital platform",
     description:
       "A matchday-ready club site with fixtures, squad profiles, news and membership, designed to feel as loud as the stands.",
     image: sports.url,

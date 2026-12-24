@@ -37,6 +37,32 @@ const send = () => fireEvent.click(screen.getByRole("button", { name: "Submit Pr
 describe("A visitor can send a project enquiry", () => {
   beforeEach(() => submit.mockReset());
 
+  it("A visitor arriving with a quotation can submit it without retyping their selections", async () => {
+    submit.mockResolvedValue({ ok: true });
+    const client = new QueryClient();
+    render(
+      <QueryClientProvider client={client}>
+        <EnquiryForm
+          initialDescription="NyotaOne quotation: LAUNCH, Uganda domain, one-time total UGX 270,000."
+          initialService="Website and business email"
+        />
+      </QueryClientProvider>,
+    );
+    fireEvent.change(screen.getByLabelText("Full name"), { target: { value: "Alex Morgan" } });
+    fireEvent.change(screen.getByLabelText("Email address"), {
+      target: { value: "alex@example.com" },
+    });
+    fireEvent.change(screen.getByLabelText("Country"), { target: { value: "Uganda" } });
+    send();
+    expect(await screen.findByRole("status")).toHaveTextContent("Your enquiry has been sent");
+    expect(submit).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        description: "NyotaOne quotation: LAUNCH, Uganda domain, one-time total UGX 270,000.",
+        service: "Website and business email",
+      }),
+    });
+  });
+
   it("A visitor who leaves the form empty is told what is missing and nothing is sent", () => {
     renderForm();
     send();
