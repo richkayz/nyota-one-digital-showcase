@@ -1,15 +1,10 @@
 /** Scope choices describe the project; they do not invent additional prices. */
 export const quotationOptions = {
   services: ["Website Design & Development", "Professional Business Email"],
-  websiteTypes: [
-    "Business",
-    "School or organisation",
-    "Portfolio",
-    "Online shop",
-    "Website redesign",
-  ],
+  websiteTypes: ["Basic online presence", "Custom website"],
   pages: ["3 pages: Home, Contact, About", "6+ pages", "Custom page selection"],
   features: ["Contact form", "Photo gallery", "Online payments", "Member accounts"],
+  domains: [".com", ".org", ".info", "Uganda domain"],
   emailCounts: [
     "1 email address",
     "2 email addresses",
@@ -20,7 +15,9 @@ export const quotationOptions = {
 
 export const websitePackage = {
   pages: "3 pages: Home, Contact, About",
-  inclusions: ["Domain name", "One custom email address"],
+  inclusions: ["One custom email address", "WhatsApp contact", "Basic online presence — no advanced features"],
+  ugandaStarterUgx: 250_000,
+  ugandaDomainUgx: 150_000,
   pendingTerms:
-    "Domain extension, registration period and renewal terms are awaiting confirmation. Exact payable quotations remain unavailable until these terms are set.",
+    "Registration period and renewal prices are awaiting confirmation. Exact payable quotations remain unavailable until these terms are set.",
 };

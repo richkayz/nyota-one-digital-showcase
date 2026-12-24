@@ -6,8 +6,46 @@ import { QuotationBuilder } from "@/components/site/QuotationBuilder";
 import { pricing } from "@/config/site";
 
 describe("Prices shown are only the ones the owner confirmed", () => {
+  it.each([".com", ".org", ".info"])("A visitor choosing a %s domain sees the UGX 120,000 basic starter price", (domain) => {
+    render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("radio", { name: domain }));
+    fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
+    const quotation = screen.getByRole("region", { name: "Your quotation draft" });
+    expect(quotation).toHaveTextContent(`Domain name: ${domain}`);
+    expect(quotation).toHaveTextContent("Confirmed package price");
+    expect(quotation).toHaveTextContent("UGX 120,000");
+    expect(quotation).not.toHaveTextContent("UGX 250,000");
+  });
+
+  it("A visitor choosing a Uganda domain sees UGX 250,000 including the domain, not UGX 270,000", () => {
+    render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("radio", { name: "Uganda domain" }));
+    fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
+    const quotation = screen.getByRole("region", { name: "Your quotation draft" });
+    expect(quotation).toHaveTextContent("Confirmed package price");
+    expect(quotation).toHaveTextContent("UGX 250,000");
+    expect(quotation).toHaveTextContent("UGX 150,000 per domain");
+    expect(quotation).not.toHaveTextContent("UGX 270,000");
+    expect(quotation).toHaveTextContent("WhatsApp contact");
+  });
+
+  it("A visitor returning from a custom website to the basic starter has no advanced features in their starter quotation", () => {
+    render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("radio", { name: "Custom website" }));
+    fireEvent.click(screen.getByRole("radio", { name: "6+ pages" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Online payments" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Basic online presence" }));
+    fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));
+    const quotation = screen.getByRole("region", { name: "Your quotation draft" });
+    expect(quotation).toHaveTextContent("Confirmed package price");
+    expect(quotation).toHaveTextContent("3 pages: Home, Contact, About");
+    expect(quotation).not.toHaveTextContent("Online payments");
+    expect(quotation).not.toHaveTextContent("6+ pages");
+  });
+
   it("A visitor selecting website extras sees only the confirmed starting price and no invented payable total", () => {
     render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("radio", { name: "Custom website" }));
     fireEvent.click(screen.getByRole("radio", { name: "6+ pages" }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Online payments" }));
     fireEvent.click(screen.getByRole("button", { name: "Generate my quotation" }));

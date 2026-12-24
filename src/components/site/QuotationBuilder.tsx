@@ -49,7 +49,8 @@ export function QuotationBuilder() {
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const [service, setService] = useState("Website Design & Development");
-  const [websiteType, setWebsiteType] = useState("Business");
+  const [websiteType, setWebsiteType] = useState("Basic online presence");
+  const [domain, setDomain] = useState(".com");
   const [pages, setPages] = useState(websitePackage.pages);
   const [features, setFeatures] = useState<string[]>([]);
   const [emailCount, setEmailCount] = useState("3 email addresses");
@@ -59,12 +60,17 @@ export function QuotationBuilder() {
     website &&
     pages === websitePackage.pages &&
     features.length === 0 &&
-    websiteType === "Business";
-  const amount = formatUgx(website ? pricing.websites : pricing.email);
+    websiteType === "Basic online presence";
+  const websitePrice = domain === "Uganda domain"
+    ? { ...pricing.websites, ugx: websitePackage.ugandaStarterUgx }
+    : pricing.websites;
+  const amount = formatUgx(website ? websitePrice : pricing.email);
+  const ugandaDomainAmount = formatUgx({ ...pricing.websites, ugx: websitePackage.ugandaDomainUgx });
   const details = website
     ? [
-        `${websiteType} website`,
+        websiteType,
         pages,
+        `Domain name: ${domain}`,
         ...(standardPackage ? websitePackage.inclusions : []),
         ...features,
       ]
@@ -72,7 +78,7 @@ export function QuotationBuilder() {
   const caveat = website
     ? standardPackage
       ? websitePackage.pendingTerms
-      : "The UGX 120,000 package includes Home, Contact and About pages, a domain name and one custom email address. Changes to pages, website type and selected features are not priced here; the final total may be higher."
+      : "Custom pages and selected features are not priced here. Advanced features are not included in the basic starter; this reference price is not the total for your custom website."
     : emailCount === "More than 3 email addresses"
       ? "UGX 100,000 covers the first 3 email addresses only. Additional addresses are not priced here."
       : "UGX 100,000 is the starting price for the first 3 email addresses, not a per-address rate. No billing period has been specified.";
@@ -100,9 +106,9 @@ export function QuotationBuilder() {
           role="note"
           className="mt-4 max-w-2xl rounded-xl border border-border bg-card p-4 text-sm leading-relaxed text-muted-foreground"
         >
-          The UGX 120,000 website package includes Home, Contact and About pages, a domain name and
-          one custom email address. Final domain terms and prices for custom scopes are being
-          confirmed; results are quotation drafts for now.
+          A simple three-page starter with WhatsApp contact and one custom email address.
+          Choose .com, .org or .info for UGX 120,000, or a Uganda domain for UGX 250,000.
+          No advanced features included. Registration period and renewals are still being confirmed.
         </p>
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12">
           <form aria-label="Quotation selections" onSubmit={generate} className="space-y-7">
@@ -118,8 +124,26 @@ export function QuotationBuilder() {
                   title="Website type"
                   options={quotationOptions.websiteTypes}
                   value={websiteType}
-                  onChange={update(setWebsiteType)}
+                  onChange={(value) => {
+                    setWebsiteType(value);
+                    setPages(websitePackage.pages);
+                    setFeatures([]);
+                    setGenerated(false);
+                  }}
                 />
+                <Choices
+                  title="Domain choice"
+                  options={quotationOptions.domains}
+                  value={domain}
+                  onChange={update(setDomain)}
+                />
+                {websiteType === "Basic online presence" ? (
+                  <div className="border-y border-border py-5">
+                    <p className="font-semibold">Three-page starter</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Home, Contact and About. WhatsApp contact, a domain name and one custom email address. Basic online presence only — no advanced features.</p>
+                  </div>
+                ) : (
+                  <>
                 <Choices
                   title="Number of pages"
                   options={quotationOptions.pages}
@@ -128,7 +152,7 @@ export function QuotationBuilder() {
                 />
                 <fieldset>
                   <legend className="mb-3 text-sm font-semibold">
-                    Features to include (optional)
+                    Custom features (not included in starter)
                   </legend>
                   <div className="grid gap-2 sm:grid-cols-2">
                     {quotationOptions.features.map((feature, index) => (
@@ -154,6 +178,8 @@ export function QuotationBuilder() {
                     ))}
                   </div>
                 </fieldset>
+                  </>
+                )}
               </>
             ) : (
               <Choices
@@ -190,6 +216,9 @@ export function QuotationBuilder() {
                   {standardPackage ? "Confirmed package price" : "Starting price reference"}
                 </p>
                 <p className="display mt-2 text-4xl sm:text-5xl">{amount ?? "Not yet confirmed"}</p>
+                {website && domain === "Uganda domain" && (
+                  <p className="mt-3 text-sm text-muted-foreground">Uganda domain price: {ugandaDomainAmount} per domain. The basic three-page starter total is UGX 250,000, including the domain — not an extra charge on top.</p>
+                )}
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{caveat}</p>
                 <p className="mt-3 text-sm font-semibold">
                   Exact total unavailable. This draft cannot be accepted as a payable quotation.

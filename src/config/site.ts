@@ -16,7 +16,7 @@ export const pricing: { websites: Price; email: Price } = {
   websites: {
     ugx: 120_000,
     usd: null,
-    note: "Includes Home, Contact and About pages, a domain name and one custom email address.",
+    note: "Basic Home, Contact and About pages, WhatsApp contact, a .com, .org or .info domain and one custom email address. With a Uganda domain: UGX 250,000. No advanced features included.",
   },
   email: {
     ugx: 100_000,

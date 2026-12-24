@@ -17,16 +17,19 @@ describe("Visitors can create a detailed quotation from a few selections without
     expect(result()).toHaveTextContent("Confirmed package price");
     expect(result()).toHaveTextContent("UGX 120,000");
     expect(result()).toHaveTextContent(
-      "registration period and renewal terms are awaiting confirmation",
+      "Registration period and renewal prices are awaiting confirmation",
     );
+    expect(result()).toHaveTextContent("WhatsApp contact");
+    expect(result()).toHaveTextContent("no advanced features");
+    expect(screen.queryByRole("checkbox", { name: "Online payments" })).not.toBeInTheDocument();
   });
   it("A visitor gets a website scope summary without providing contact information", () => {
     render(<QuotationBuilder />);
-    fireEvent.click(screen.getByRole("radio", { name: "School or organisation" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Custom website" }));
     fireEvent.click(screen.getByRole("radio", { name: "3 pages: Home, Contact, About" }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Contact form" }));
     generate();
-    expect(result()).toHaveTextContent("School or organisation website");
+    expect(result()).toHaveTextContent("Custom website");
     expect(result()).toHaveTextContent("3 pages: Home, Contact, About");
     expect(result()).toHaveTextContent("Contact form");
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
@@ -39,24 +42,26 @@ describe("Visitors can create a detailed quotation from a few selections without
     generate();
     expect(result()).toHaveTextContent("2 email addresses");
     expect(result()).toHaveTextContent("Without a website");
-    expect(result()).not.toHaveTextContent("Business website");
+    expect(result()).not.toHaveTextContent("Basic online presence");
     expect(screen.queryByRole("group", { name: "Website type" })).not.toBeInTheDocument();
   });
 
   it("A visitor changing selections must regenerate the quotation so the old scope is not actionable", () => {
     render(<QuotationBuilder />);
     generate();
-    fireEvent.click(screen.getByRole("radio", { name: "6+ pages" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Uganda domain" }));
     expect(screen.queryByRole("region", { name: "Your quotation draft" })).not.toBeInTheDocument();
     expect(
       screen.queryByRole("link", { name: "Continue with this scope" }),
     ).not.toBeInTheDocument();
     generate();
-    expect(result()).toHaveTextContent("6+ pages");
+    expect(result()).toHaveTextContent("Uganda domain");
+    expect(result()).toHaveTextContent("UGX 250,000");
   });
 
   it("A visitor can open WhatsApp with the selected quotation details", () => {
     render(<QuotationBuilder />);
+    fireEvent.click(screen.getByRole("radio", { name: "Custom website" }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Photo gallery" }));
     generate();
     const link = within(result()).getByRole("link", { name: "Continue with this scope" });
@@ -73,7 +78,7 @@ describe("Visitors can create a detailed quotation from a few selections without
     const href =
       within(result()).getByRole("link", { name: "Continue by email" }).getAttribute("href") ?? "";
     expect(href).toContain("mailto:support@nyotaone.com?");
-    expect(decodeURIComponent(href)).toContain("Business website");
+    expect(decodeURIComponent(href)).toContain("Basic online presence");
     expect(decodeURIComponent(href)).toContain("Exact total unavailable");
   });
 });
