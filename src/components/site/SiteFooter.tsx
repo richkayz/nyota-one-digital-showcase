@@ -1,15 +1,9 @@
 import { Link } from "@tanstack/react-router";
 
-import {
-  brand,
-  contact,
-  emailServices,
-  socials,
-  websiteServices,
-  whatsappUrl,
-} from "@/config/site";
+import { brand, contact, socials, whatsappUrl } from "@/config/site";
 
 import { Logo } from "./Logo";
+import { Constellation } from "./Stars";
 
 const links = [
   { to: "/", label: "Home" },
@@ -20,30 +14,25 @@ const links = [
 ] as const;
 
 const heading = "eyebrow text-brand";
-const item = "text-sm text-muted-foreground transition-colors hover:text-foreground";
+const item =
+  "inline-block py-1.5 text-[15px] text-muted-foreground transition-colors hover:text-foreground";
 
 export function SiteFooter() {
   return (
-    <footer className="dark border-t border-border bg-background text-foreground">
-      <div className="shell py-16 lg:py-24">
-        <p className="max-w-4xl font-display text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-          Thoughtfully designed. <span className="text-brand">Professionally built.</span>
+    <footer className="dark relative overflow-hidden bg-background text-foreground">
+      <Constellation className="pointer-events-none absolute -top-6 -right-16 w-[30rem] text-gold/50 sm:right-0" />
+      <div className="shell relative pt-16 pb-32 lg:pt-24 lg:pb-12">
+        <Link to="/" aria-label="NyotaOne home" className="inline-block">
+          <Logo large />
+        </Link>
+        <p className="display mt-10 max-w-4xl text-[2.6rem] sm:text-6xl lg:text-7xl">
+          Thoughtfully designed. <em>Professionally built.</em>
         </p>
 
-        <div className="mt-16 grid gap-12 border-t border-border pt-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.1fr_1.1fr_1.2fr]">
-          <div>
-            <Link to="/" aria-label="NyotaOne home">
-              <Logo />
-            </Link>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              {brand.tagline} Websites and professional business email for ambitious businesses,
-              organisations and individuals in Uganda and beyond.
-            </p>
-          </div>
-
+        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-border pt-10 lg:grid-cols-4">
           <nav aria-label="Footer">
             <h2 className={heading}>Explore</h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4">
               {links.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className={item}>
@@ -55,34 +44,24 @@ export function SiteFooter() {
           </nav>
 
           <div>
-            <h2 className={heading}>Website design</h2>
-            <ul className="mt-5 space-y-3">
-              {websiteServices.map((service) => (
-                <li key={service}>
-                  <Link to="/what-we-do" hash="websites" className={item}>
-                    {service}
-                  </Link>
-                </li>
-              ))}
+            <h2 className={heading}>Services</h2>
+            <ul className="mt-4">
+              <li>
+                <Link to="/what-we-do" hash="websites" className={item}>
+                  Website design &amp; development
+                </Link>
+              </li>
+              <li>
+                <Link to="/what-we-do" hash="business-email" className={item}>
+                  Professional business email
+                </Link>
+              </li>
             </ul>
           </div>
 
-          <div>
-            <h2 className={heading}>Business email</h2>
-            <ul className="mt-5 space-y-3">
-              {emailServices.map((service) => (
-                <li key={service}>
-                  <Link to="/what-we-do" hash="business-email" className={item}>
-                    {service}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h2 className={heading}>Contact</h2>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-4">
               <li>
                 <a href={`mailto:${contact.email}`} className={item}>
                   {contact.email}
@@ -94,8 +73,11 @@ export function SiteFooter() {
                 </a>
               </li>
             </ul>
-            <h2 className={`${heading} mt-9`}>Social</h2>
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+          </div>
+
+          <div className="col-span-2 lg:col-span-1">
+            <h2 className={heading}>Social</h2>
+            <ul className="mt-4 flex flex-wrap gap-x-5">
               {socials.map((social) => (
                 <li key={social.label}>
                   {social.href ? (
@@ -103,7 +85,9 @@ export function SiteFooter() {
                       {social.label}
                     </a>
                   ) : (
-                    <span className="text-sm text-muted-foreground/70">{social.label}</span>
+                    <span className="inline-block py-1.5 text-[15px] text-muted-foreground/70">
+                      {social.label}
+                    </span>
                   )}
                 </li>
               ))}
@@ -111,11 +95,11 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
           <p>
             © {new Date().getFullYear()} {brand.name}. All rights reserved.
           </p>
-          <p>Website design &amp; development · Professional business email</p>
+          <p>{brand.tagline}</p>
         </div>
       </div>
     </footer>

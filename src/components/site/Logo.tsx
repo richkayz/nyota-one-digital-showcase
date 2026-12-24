@@ -1,15 +1,29 @@
+import logo from "@/assets/nyotaone-logo.png.asset.json";
 import { cn } from "@/lib/utils";
 
-export function Logo({ className }: { className?: string }) {
+/**
+ * The official NyotaOne emblem, shown as supplied (never recoloured, cropped or stretched),
+ * with the brand name set in type beside it.
+ */
+export function Logo({ className, large }: { className?: string; large?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <svg viewBox="0 0 48 48" aria-hidden="true" className="size-5 text-primary">
-        <path
-          fill="currentColor"
-          d="M24 0c2.2 13.6 10.4 21.8 24 24-13.6 2.2-21.8 10.4-24 24C21.8 34.4 13.6 26.2 0 24 13.6 21.8 21.8 13.6 24 0z"
-        />
-      </svg>
-      <span className="font-display text-lg font-bold tracking-[0.14em]">NYOTAONE</span>
+    <span className={cn("inline-flex items-center", large ? "gap-4" : "gap-2.5", className)}>
+      <img
+        src={logo.url}
+        alt=""
+        width={200}
+        height={200}
+        decoding="async"
+        className={cn("shrink-0 object-contain", large ? "size-20 sm:size-24" : "size-11 lg:size-13")}
+      />
+      <span
+        className={cn(
+          "font-bold tracking-tight",
+          large ? "text-3xl sm:text-4xl" : "text-[1.15rem] lg:text-xl",
+        )}
+      >
+        Nyota<span className="text-brand">One</span>
+      </span>
     </span>
   );
 }

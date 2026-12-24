@@ -15,7 +15,7 @@ export function BrowserFrame({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-md border border-foreground/15 bg-card shadow-mockup",
+        "overflow-hidden rounded-xl border border-foreground/15 bg-card shadow-mockup",
         className,
       )}
     >

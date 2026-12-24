@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { ArrowButton, CtaBand, PageHero, SectionHeading } from "@/components/site/Bits";
+import { ArrowButton, CtaBand, Eyebrow, PageHero, SectionHeading } from "@/components/site/Bits";
+import { Logo } from "@/components/site/Logo";
 import { Reveal } from "@/components/site/Reveal";
 import { WhySection } from "@/components/site/Sections";
-import { audiences } from "@/config/site";
+import { Star } from "@/components/site/Stars";
+import { audiences, brand } from "@/config/site";
 
 const title = "About NyotaOne — A better way to show up digitally";
 const description =
@@ -26,29 +28,32 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <>
-      <PageHero label="About NyotaOne" title="A better way to show up digitally." />
+      <PageHero
+        label="About NyotaOne"
+        title={
+          <>
+            A better way to <em>show up digitally.</em>
+          </>
+        }
+      />
 
       <section className="bg-background">
-        <div className="shell grid gap-12 py-24 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20 lg:py-36">
+        <div className="shell grid gap-10 pb-20 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-20 lg:pb-32">
           <Reveal>
-            <p className="eyebrow text-brand">Who we are</p>
-            <p className="mt-5 font-display text-2xl leading-snug font-semibold tracking-tight">
-              Digital presence.
-              <br />
-              Built differently.
-            </p>
+            <Logo large />
+            <p className="display mt-6 text-2xl italic text-brand">{brand.tagline}</p>
           </Reveal>
           <Reveal delay={120}>
-            <p className="font-display text-3xl leading-[1.2] font-medium tracking-tight text-balance sm:text-4xl">
+            <Eyebrow>Who we are</Eyebrow>
+            <p className="display mt-5 text-3xl leading-[1.15] text-balance sm:text-5xl">
               NyotaOne is a digital design and development brand helping businesses, organisations
               and professionals establish a stronger online presence.
             </p>
-            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              We believe that a good website should be beautiful, useful and built around the
-              people it serves. We combine creative thinking, thoughtful design and practical
-              technology to deliver digital experiences that make a difference.
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              We believe a good website should be beautiful, useful and built around the people it
+              serves.
             </p>
-            <div className="mt-10">
+            <div className="mt-9">
               <ArrowButton to="/contact">Let's Work Together</ArrowButton>
             </div>
           </Reveal>
@@ -57,25 +62,25 @@ function About() {
 
       <WhySection />
 
-      <section className="bg-surface">
-        <div className="shell py-24 lg:py-36">
+      <section className="bg-background">
+        <div className="shell py-20 lg:py-32">
           <SectionHeading
             label="Who we work with"
-            title="Built for ambition, wherever it starts."
-            intro="Uganda is home, and our clients are everywhere. We work with organisations of every size that want to be taken seriously online."
+            title={
+              <>
+                Built for ambition, <em>wherever it starts.</em>
+              </>
+            }
+            intro="Uganda is home, and our clients are everywhere."
           />
-          <ul className="mt-14 grid border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 flex flex-wrap gap-x-3 gap-y-3 lg:mt-16">
             {audiences.map((audience, index) => (
-              <li key={audience} className="border-b border-border">
+              <li key={audience}>
                 <Reveal delay={(index % 3) * 80}>
-                  <div className="flex items-baseline gap-5 py-6 sm:pr-8">
-                    <span className="font-display text-xs font-semibold tracking-[0.2em] text-brand">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-display text-xl font-medium tracking-tight">
-                      {audience}
-                    </span>
-                  </div>
+                  <span className="display flex items-center gap-3 rounded-full border border-border bg-card px-5 py-3 text-xl sm:px-7 sm:py-4 sm:text-3xl">
+                    <Star className="size-3 shrink-0 text-gold sm:size-4" />
+                    {audience}
+                  </span>
                 </Reveal>
               </li>
             ))}

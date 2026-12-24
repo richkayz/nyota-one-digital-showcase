@@ -3,13 +3,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowButton, CtaBand, SectionHeading } from "@/components/site/Bits";
 import { Hero, TrustStrip } from "@/components/site/Hero";
 import { Reveal } from "@/components/site/Reveal";
-import { PricingSection, ProcessSection, WhySection } from "@/components/site/Sections";
-import { ServicesSection } from "@/components/site/Services";
+import { ProcessSection, WhySection } from "@/components/site/Sections";
+import { ServiceChapters } from "@/components/site/Services";
 import { ConceptNotice, WorkGrid } from "@/components/site/WorkGrid";
 
 const title = "NyotaOne — Website design & professional business email";
 const description =
-  "Make your digital presence impossible to ignore. NyotaOne designs exceptional websites and professional business email identities for ambitious businesses, organisations and individuals.";
+  "Websites that make you shine. NyotaOne designs exceptional websites and professional business email identities for ambitious businesses, organisations and individuals.";
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -32,50 +32,39 @@ function Index() {
     <>
       <Hero />
       <TrustStrip />
-      <ServicesSection />
+      <ServiceChapters />
 
-      <section className="bg-surface">
-        <div className="shell py-24 lg:py-36">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading label="Our work" title="Good work speaks for itself." />
-            <Reveal delay={120}>
+      <section className="bg-background">
+        <div className="shell pt-10 pb-20 lg:pt-16 lg:pb-28">
+          <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeading
+              label="Our work"
+              title={
+                <>
+                  Good work <em>speaks for itself.</em>
+                </>
+              }
+            />
+            <Reveal delay={120} className="hidden lg:block">
               <ArrowButton to="/our-work" variant="outline">
                 See all projects
               </ArrowButton>
             </Reveal>
           </div>
-          <ConceptNotice className="mt-8" />
-          <div className="mt-14">
-            <WorkGrid limit={4} />
+          <ConceptNotice className="mt-7" />
+          <div className="mt-10 lg:mt-14">
+            <WorkGrid limit={4} swipe />
+          </div>
+          <div className="mt-8 lg:hidden">
+            <ArrowButton to="/our-work" variant="outline" className="w-full">
+              See all projects
+            </ArrowButton>
           </div>
         </div>
       </section>
 
       <WhySection />
       <ProcessSection />
-      <PricingSection />
-
-      <section className="bg-surface">
-        <div className="shell grid gap-12 py-24 lg:grid-cols-2 lg:gap-20 lg:py-36">
-          <SectionHeading label="About NyotaOne" title="A better way to show up digitally." />
-          <Reveal delay={120} className="space-y-6 text-lg leading-relaxed text-muted-foreground">
-            <p>
-              NyotaOne is a digital design and development brand helping businesses, organisations
-              and professionals establish a stronger online presence.
-            </p>
-            <p>
-              We believe that a good website should be beautiful, useful and built around the
-              people it serves.
-            </p>
-            <div className="pt-4">
-              <ArrowButton to="/about" variant="outline">
-                More about us
-              </ArrowButton>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       <CtaBand />
     </>
   );

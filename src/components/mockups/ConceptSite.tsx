@@ -74,7 +74,7 @@ export function ConceptDesktop({ project, eager }: Props) {
           </>
         )}
         <div className="relative flex items-center justify-between px-[3em] py-[1.8em]">
-          <span className="font-display text-[1.45em] font-bold tracking-tight">{project.name}</span>
+          <span className="font-concept text-[1.45em] font-bold tracking-tight">{project.name}</span>
           <div className="flex items-center gap-[2.2em] text-[1em] font-medium">
             {project.nav.map((item) => (
               <span key={item} className="opacity-80">
@@ -90,7 +90,7 @@ export function ConceptDesktop({ project, eager }: Props) {
             <p className="text-[0.9em] font-semibold tracking-[0.2em] text-concept-accent uppercase">
               {project.eyebrow}
             </p>
-            <p className="mt-[0.35em] max-w-[9.5em] font-display text-[4.6em] leading-[1.02] font-bold tracking-tight">
+            <p className="mt-[0.35em] max-w-[9.5em] font-concept text-[4.6em] leading-[1.02] font-bold tracking-tight">
               {project.headline}
             </p>
             <p className="mt-[1.1em] max-w-[24em] text-[1.25em] leading-snug opacity-80">
@@ -108,7 +108,7 @@ export function ConceptDesktop({ project, eager }: Props) {
               <p className="text-[0.9em] font-semibold tracking-[0.2em] text-concept-accent uppercase">
                 {project.eyebrow}
               </p>
-              <p className="mt-[0.35em] font-display text-[4em] leading-[1.03] font-bold tracking-tight">
+              <p className="mt-[0.35em] font-concept text-[4em] leading-[1.03] font-bold tracking-tight">
                 {project.headline}
               </p>
               <p className="mt-[1.1em] max-w-[22em] text-[1.2em] leading-snug opacity-80">
@@ -130,7 +130,7 @@ export function ConceptDesktop({ project, eager }: Props) {
               <p className="text-[0.9em] font-semibold tracking-[0.2em] text-concept-accent uppercase">
                 {project.eyebrow}
               </p>
-              <p className="mt-[0.35em] font-display text-[3.7em] leading-[1.03] font-bold tracking-tight">
+              <p className="mt-[0.35em] font-concept text-[3.7em] leading-[1.03] font-bold tracking-tight">
                 {project.headline}
               </p>
               <p className="mt-[1.1em] text-[1.2em] leading-snug opacity-80">{project.sub}</p>
@@ -173,7 +173,7 @@ export function ConceptMobile({ project, eager }: Props) {
     >
       <div className="flex size-full flex-col text-[4.1cqw]">
         <div className="flex items-center justify-between px-[1.4em] pt-[2.6em] pb-[1em]">
-          <span className="font-display text-[1.15em] font-bold tracking-tight">{project.name}</span>
+          <span className="font-concept text-[1.15em] font-bold tracking-tight">{project.name}</span>
           <Menu className="size-[1.5em]" />
         </div>
         <div className="mx-[1.4em] aspect-[4/3] overflow-hidden bg-concept-soft">
@@ -183,7 +183,7 @@ export function ConceptMobile({ project, eager }: Props) {
           <p className="text-[0.72em] font-semibold tracking-[0.18em] text-concept-accent uppercase">
             {project.eyebrow}
           </p>
-          <p className="mt-[0.3em] font-display text-[2.1em] leading-[1.05] font-bold tracking-tight">
+          <p className="mt-[0.3em] font-concept text-[2.1em] leading-[1.05] font-bold tracking-tight">
             {project.headline}
           </p>
           <p className="mt-[0.8em] text-[0.95em] leading-snug opacity-80">{project.sub}</p>

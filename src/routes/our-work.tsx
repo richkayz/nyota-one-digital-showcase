@@ -26,18 +26,28 @@ function OurWork() {
     <>
       <PageHero
         label="Our work"
-        title="Good work speaks for itself."
-        intro="Six directions for six very different organisations. Open any project to see how it looks on desktop and mobile."
+        title={
+          <>
+            Good work <em>speaks for itself.</em>
+          </>
+        }
+        intro="Six directions for six very different organisations. Tap any project for a closer look."
       />
       <section className="bg-background">
-        <div className="shell py-20 lg:py-28">
+        <div className="shell pb-20 lg:pb-28">
           <ConceptNotice />
-          <div className="mt-14">
+          <div className="mt-10 lg:mt-14">
             <WorkGrid />
           </div>
         </div>
       </section>
-      <CtaBand title="Your project could be next." button="Start Your Project" />
+      <CtaBand
+        title={
+          <>
+            Your project <em>could be next.</em>
+          </>
+        }
+      />
     </>
   );
 }

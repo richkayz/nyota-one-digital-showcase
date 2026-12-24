@@ -20,7 +20,7 @@ type Field = keyof EnquiryInput;
 type Errors = Partial<Record<Field, string>>;
 
 const fieldClass =
-  "h-12 rounded-none border-input bg-card px-4 text-base shadow-none focus-visible:ring-2 md:text-base";
+  "h-13 rounded-xl border-input bg-background px-4 text-base shadow-none focus-visible:ring-2 md:text-base";
 
 function FieldShell({
   id,
@@ -97,9 +97,9 @@ export function EnquiryForm() {
 
   if (sent) {
     return (
-      <div role="status" className="border border-primary bg-card p-8 sm:p-12">
+      <div role="status" className="rounded-3xl border border-brand bg-background p-8 sm:p-12">
         <CircleCheck className="size-10 text-brand" aria-hidden="true" />
-        <h2 className="mt-6 font-display text-3xl font-semibold tracking-tight">
+        <h2 className="display mt-6 text-4xl">
           Thank you. Your enquiry has been sent.
         </h2>
         <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
@@ -186,10 +186,10 @@ export function EnquiryForm() {
                 aria-checked={selected}
                 onClick={() => set("service", option)}
                 className={cn(
-                  "cursor-pointer border px-4 py-2.5 text-sm font-medium transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden",
+                  "min-h-12 cursor-pointer rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden",
                   selected
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-input bg-card hover:border-foreground",
+                    : "border-input bg-background hover:border-foreground",
                 )}
               >
                 {option}
@@ -216,7 +216,7 @@ export function EnquiryForm() {
           aria-describedby={errors.description ? `${uid}-description-error` : undefined}
           className={cn(
             fieldClass,
-            "h-auto min-h-40 py-3",
+            "h-auto min-h-40 rounded-2xl py-3",
             errors.description && "border-destructive",
           )}
         />
@@ -246,7 +246,7 @@ export function EnquiryForm() {
       {failed && (
         <p
           role="alert"
-          className="flex items-start gap-3 border border-destructive p-4 text-sm font-medium text-destructive"
+          className="flex items-start gap-3 rounded-xl border border-destructive p-4 text-sm font-medium text-destructive"
         >
           <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           <span>

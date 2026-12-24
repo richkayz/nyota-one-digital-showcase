@@ -21,7 +21,7 @@ function ConceptBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center border border-brand/50 px-2.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-brand uppercase",
+        "inline-flex items-center rounded-full border border-brand/50 px-3 py-1 text-[11px] font-bold tracking-[0.16em] text-brand uppercase",
         className,
       )}
     >
@@ -30,69 +30,50 @@ function ConceptBadge({ className }: { className?: string }) {
   );
 }
 
-function ProjectCard({
-  project,
-  wide,
-  onOpen,
-}: {
-  project: Project;
-  wide: boolean;
-  onOpen: () => void;
-}) {
+/** One project as a panel in the concept's own colours, with its website rising from the bottom. */
+function ProjectTile({ project, onOpen }: { project: Project; onOpen: () => void }) {
   return (
-    <article className="group flex h-full flex-col">
-      <button
-        type="button"
-        onClick={onOpen}
-        aria-label={`View project: ${project.name}`}
-        className={cn(
-          "relative block w-full cursor-pointer overflow-hidden bg-surface text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden",
-          wide ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[4/3] lg:aspect-[11/10]",
-        )}
-      >
-        <div
-          className={cn(
-            "absolute top-[11%] transition-transform duration-700 ease-out-expo group-hover:-translate-y-3",
-            wide ? "left-[7%] w-[78%]" : "left-[7%] w-[86%] lg:w-[104%]",
-          )}
-        >
-          <BrowserFrame url={project.domain}>
-            <ConceptDesktop project={project} />
-          </BrowserFrame>
-        </div>
-        <div
-          className={cn(
-            "absolute bottom-[-12%] transition-transform duration-700 ease-out-expo group-hover:-translate-y-5 group-hover:-rotate-2",
-            wide ? "right-[6%] w-[19%]" : "right-[7%] w-[24%] lg:w-[30%]",
-          )}
-        >
-          <PhoneFrame>
-            <ConceptMobile project={project} />
-          </PhoneFrame>
-        </div>
-        <span className="absolute top-4 left-4 bg-background/90 px-2.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-foreground uppercase">
-          Concept
-        </span>
-      </button>
-
-      <div className="mt-6 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-6">
+    <article
+      className={cn(
+        project.theme,
+        "group relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-concept-soft text-concept-ink transition-transform duration-700 ease-out-expo hover:-translate-y-1.5 lg:rounded-[2.5rem]",
+      )}
+    >
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 p-6 sm:p-9">
         <div className="min-w-0">
-          <p className="eyebrow text-brand">{project.industry}</p>
-          <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            {project.name}
+          <p className="eyebrow opacity-70">{project.industry} · Concept</p>
+          <h3 className="display mt-3 text-4xl sm:text-5xl">
+            <button
+              type="button"
+              onClick={onOpen}
+              aria-label={`View project: ${project.name}`}
+              className="cursor-pointer text-left after:absolute after:inset-0 after:rounded-[inherit] focus-visible:outline-hidden focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+            >
+              {project.name}
+            </button>
           </h3>
-          <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">
-            {project.description}
-          </p>
         </div>
-        <button
-          type="button"
-          onClick={onOpen}
-          className="group/view mt-1 inline-flex shrink-0 cursor-pointer items-center gap-2 border-b border-foreground pb-1 text-sm font-semibold transition-colors hover:border-brand hover:text-brand"
+        <span
+          aria-hidden="true"
+          className="grid size-12 shrink-0 place-items-center rounded-full border border-concept-ink/30 transition-colors duration-500 group-hover:border-transparent group-hover:bg-concept-accent group-hover:text-concept-accent-ink"
         >
-          View project
-          <ArrowUpRight className="size-4 transition-transform duration-300 group-hover/view:translate-x-0.5 group-hover/view:-translate-y-0.5" />
-        </button>
+          <ArrowUpRight className="size-5 transition-transform duration-500 group-hover:rotate-45" />
+        </span>
+      </div>
+
+      <div className="relative mt-auto px-6 pt-2 sm:px-9">
+        <div className="relative translate-y-[5%] transition-transform duration-700 ease-out-expo group-hover:translate-y-[1%]">
+          <div className="w-[88%]">
+            <BrowserFrame url={project.domain} className="rounded-b-none">
+              <ConceptDesktop project={project} />
+            </BrowserFrame>
+          </div>
+          <div className="absolute right-0 bottom-0 w-[23%] translate-y-[12%] transition-transform duration-700 ease-out-expo group-hover:-rotate-3">
+            <PhoneFrame>
+              <ConceptMobile project={project} />
+            </PhoneFrame>
+          </div>
+        </div>
       </div>
     </article>
   );
@@ -107,33 +88,51 @@ const spans = [
   "lg:col-span-5",
 ];
 
-/** Portfolio of concept projects. Each opens a closer look at its desktop and mobile design. */
-export function WorkGrid({ limit }: { limit?: number }) {
+/**
+ * Portfolio of concept projects. Each opens a closer look at its desktop and mobile design.
+ * With `swipe`, phones get a row of panels to swipe through instead of a long stack.
+ */
+export function WorkGrid({ limit, swipe }: { limit?: number; swipe?: boolean }) {
   const [active, setActive] = useState<Project | null>(null);
   const shown = limit ? projects.slice(0, limit) : projects;
 
   return (
     <>
-      <div className="grid gap-x-8 gap-y-16 lg:grid-cols-12">
+      <div
+        className={cn(
+          "gap-5 lg:grid lg:grid-cols-12",
+          swipe
+            ? "no-scrollbar -mx-5 flex snap-x snap-mandatory overflow-x-auto px-5 pb-2 md:-mx-10 md:px-10 lg:mx-0 lg:overflow-visible lg:px-0 lg:pb-0"
+            : "grid",
+        )}
+        {...(swipe ? { role: "list", "aria-label": "Concept projects" } : {})}
+      >
         {shown.map((project, index) => {
           const span = spans[index % spans.length] ?? "lg:col-span-6";
           return (
-            <Reveal key={project.id} className={span} delay={(index % 2) * 120}>
-              <ProjectCard
-                project={project}
-                wide={span === "lg:col-span-7"}
-                onOpen={() => setActive(project)}
-              />
+            <Reveal
+              key={project.id}
+              delay={(index % 2) * 120}
+              className={cn(span, swipe && "w-[86%] shrink-0 snap-center sm:w-[60%] lg:w-auto")}
+            >
+              <div className="h-full" {...(swipe ? { role: "listitem" } : {})}>
+                <ProjectTile project={project} onOpen={() => setActive(project)} />
+              </div>
             </Reveal>
           );
         })}
       </div>
 
       <Dialog open={active !== null} onOpenChange={(open) => !open && setActive(null)}>
-        <DialogContent className="max-h-[92vh] max-w-[min(72rem,calc(100vw-1.5rem))] gap-0 overflow-y-auto p-0 sm:rounded-md">
+        <DialogContent className="max-h-[92dvh] max-w-[min(72rem,calc(100vw-1.5rem))] gap-0 overflow-y-auto rounded-3xl p-0 sm:rounded-3xl">
           {active && (
             <>
-              <div className="relative overflow-hidden bg-surface px-5 pt-14 pb-8 sm:px-12 sm:pt-12">
+              <div
+                className={cn(
+                  active.theme,
+                  "relative overflow-hidden bg-concept-soft px-5 pt-14 pb-8 sm:px-12 sm:pt-12",
+                )}
+              >
                 <div className="grid grid-cols-[minmax(0,1fr)_22%] items-end gap-4 sm:gap-8">
                   <BrowserFrame url={active.domain}>
                     <ConceptDesktop project={active} eager />
@@ -147,7 +146,7 @@ export function WorkGrid({ limit }: { limit?: number }) {
                 <DialogHeader className="text-left">
                   <ConceptBadge className="mb-3 self-start" />
                   <p className="eyebrow text-brand">{active.industry}</p>
-                  <DialogTitle className="font-display text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
+                  <DialogTitle className="display text-4xl font-normal sm:text-5xl">
                     {active.name}
                   </DialogTitle>
                   <DialogDescription className="max-w-2xl pt-2 text-base leading-relaxed">
@@ -174,8 +173,8 @@ export function ConceptNotice({ className }: { className?: string }) {
   return (
     <p className={cn("max-w-2xl text-sm leading-relaxed text-muted-foreground", className)}>
       <ConceptBadge className="mr-3 mb-2" />
-      The projects shown here are design concepts created by NyotaOne to demonstrate our approach.
-      Client projects will be added as they launch.
+      Design concepts created by NyotaOne to demonstrate our approach. Client projects will be
+      added as they launch.
     </p>
   );
 }

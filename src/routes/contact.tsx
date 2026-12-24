@@ -25,44 +25,52 @@ export const Route = createFileRoute("/contact")({
 });
 
 const channel =
-  "group flex items-center gap-5 border border-border bg-card p-6 transition-[border-color,box-shadow] duration-500 hover:border-primary hover:shadow-lift";
+  "group flex min-h-20 items-center gap-4 rounded-2xl border border-border bg-background/60 p-4 transition-[border-color,background-color] duration-500 hover:border-brand hover:bg-card sm:p-5";
+const channelIcon =
+  "grid size-12 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground";
 
 function Contact() {
   return (
     <>
       <PageHero
         label="Contact"
-        title="Have something ambitious in mind? Let's build it."
-        intro="Tell us about your project and we'll come back to you with next steps and a quotation."
+        title={
+          <>
+            Have something ambitious in mind? <em>Let's build it.</em>
+          </>
+        }
+        intro="Tell us about your project and we'll come back with next steps and a quotation."
       />
 
-      <section className="bg-surface">
-        <div className="shell grid gap-14 py-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-20 lg:py-28">
-          <div>
-            <h2 className="font-display text-3xl font-semibold tracking-tight">Project enquiry</h2>
+      <section className="bg-background">
+        <div className="shell grid gap-8 pb-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10 lg:pb-28">
+          <div className="-mx-2 rounded-[2rem] bg-card p-6 shadow-lift sm:mx-0 sm:p-10 lg:rounded-[2.5rem] lg:p-14">
+            <h2 className="display text-4xl sm:text-5xl">Project enquiry</h2>
             <p className="mt-3 text-muted-foreground">
-              Fields marked optional can be left empty. Everything else helps us prepare a useful
-              reply.
+              Fields marked optional can be left empty.
             </p>
-            <div className="mt-10">
+            <div className="mt-9">
               <EnquiryForm />
             </div>
           </div>
 
-          <Reveal className="lg:pt-2">
-            <aside aria-label="Other ways to reach us" className="space-y-4 lg:sticky lg:top-28">
-              <h2 className="font-display text-3xl font-semibold tracking-tight">
-                Prefer to talk?
+          <Reveal className="order-first lg:order-none">
+            <aside
+              aria-label="Other ways to reach us"
+              className="dark space-y-3 rounded-[2rem] bg-background p-6 text-foreground sm:p-10 lg:sticky lg:top-28 lg:rounded-[2.5rem]"
+            >
+              <h2 className="display text-4xl sm:text-5xl">
+                Prefer <em>to talk?</em>
               </h2>
-              <p className="pb-4 text-muted-foreground">
+              <p className="pb-3 text-muted-foreground">
                 Message us directly and we'll pick up the conversation there.
               </p>
               <a href={whatsappUrl} target="_blank" rel="noreferrer" className={channel}>
-                <MessageCircle className="size-7 shrink-0 text-brand" aria-hidden="true" />
+                <span className={channelIcon}>
+                  <MessageCircle className="size-5" aria-hidden="true" />
+                </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-display text-lg font-semibold">
-                    Chat on WhatsApp
-                  </span>
+                  <span className="block text-lg font-semibold">Chat on WhatsApp</span>
                   <span className="block truncate text-sm text-muted-foreground">
                     {contact.whatsapp}
                   </span>
@@ -70,9 +78,11 @@ function Contact() {
                 <ArrowUpRight className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <a href={`mailto:${contact.email}`} className={channel}>
-                <Mail className="size-7 shrink-0 text-brand" aria-hidden="true" />
+                <span className={channelIcon}>
+                  <Mail className="size-5" aria-hidden="true" />
+                </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-display text-lg font-semibold">Email us</span>
+                  <span className="block text-lg font-semibold">Email us</span>
                   <span className="block truncate text-sm text-muted-foreground">
                     {contact.email}
                   </span>

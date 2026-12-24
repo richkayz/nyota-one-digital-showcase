@@ -6,43 +6,47 @@ import { cn } from "@/lib/utils";
 
 import { ArrowButton, SectionHeading } from "./Bits";
 import { Reveal } from "./Reveal";
+import { Constellation } from "./Stars";
 
+/** Navy panel set into the page: the brand's four promises as a numbered list. */
 export function WhySection() {
   return (
-    <section className="dark relative overflow-hidden bg-background text-foreground">
-      <div className="shell py-24 lg:py-36">
-        <SectionHeading
-          label="Why NyotaOne"
-          title={
-            <>
-              We don't just build websites. <span className="text-brand">We build digital confidence.</span>
-            </>
-          }
-        />
-        <ol className="mt-16 grid border-t border-border sm:grid-cols-2 lg:grid-cols-4">
-          {values.map((value, index) => (
-            <li
-              key={value.title}
-              className="group border-b border-border sm:odd:border-r lg:border-r lg:last:border-r-0"
-            >
-              <Reveal delay={index * 90} className="h-full">
-                <div className="flex h-full flex-col px-0 py-10 transition-colors duration-500 group-hover:bg-card sm:px-8">
-                  <span className="font-display text-sm font-semibold tracking-[0.2em] text-brand">
-                    0{index + 1}
-                  </span>
-                  <h3 className="mt-10 font-display text-2xl font-semibold tracking-tight lg:mt-20">
-                    {value.title}
-                  </h3>
-                  <p className="mt-4 leading-relaxed text-muted-foreground">{value.text}</p>
-                  <span
-                    aria-hidden="true"
-                    className="mt-8 block h-px w-full origin-left scale-x-0 bg-brand transition-transform duration-700 ease-out-expo group-hover:scale-x-100"
-                  />
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+    <section className="bg-background px-3 py-4 sm:px-5">
+      <div className="dark relative mx-auto max-w-[96rem] overflow-hidden rounded-[2rem] bg-background text-foreground lg:rounded-[3rem]">
+        <Constellation className="pointer-events-none absolute -top-4 -right-20 w-[28rem] text-gold/50 lg:right-auto lg:bottom-10 lg:left-10 lg:top-auto" />
+        <div className="shell relative grid gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20 lg:py-32">
+          <SectionHeading
+            label="Why NyotaOne"
+            className="lg:sticky lg:top-32 lg:self-start"
+            title={
+              <>
+                We don't just build websites. <em>We build digital confidence.</em>
+              </>
+            }
+          />
+          <ol>
+            {values.map((value, index) => (
+              <li key={value.title} className="border-t border-border last:border-b">
+                <Reveal delay={index * 80}>
+                  <div className="group grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-4 py-8 sm:grid-cols-[6rem_minmax(0,1fr)] lg:py-10">
+                    <span
+                      aria-hidden="true"
+                      className="display text-5xl text-brand italic transition-transform duration-700 ease-out-expo group-hover:translate-x-2 sm:text-6xl"
+                    >
+                      {index + 1}
+                    </span>
+                    <div>
+                      <h3 className="display text-3xl sm:text-4xl">{value.title}</h3>
+                      <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">
+                        {value.text}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
@@ -54,30 +58,33 @@ export function ProcessSection() {
   const progress = (active / (processSteps.length - 1)) * 100;
 
   return (
-    <section className="bg-surface">
-      <div className="shell py-24 lg:py-36">
+    <section className="bg-background">
+      <div className="shell py-20 lg:py-32">
         <SectionHeading
           label="Our process"
-          title="From first conversation to long after launch."
-          intro="Five clear stages keep every project focused, transparent and on track."
+          title={
+            <>
+              From first conversation to <em>long after launch.</em>
+            </>
+          }
         />
 
-        <div className="relative mt-16">
+        <div className="relative mt-14 lg:mt-20">
           <div
             aria-hidden="true"
-            className="absolute top-0 left-5 h-full w-px bg-border lg:top-5 lg:left-0 lg:h-px lg:w-full"
+            className="absolute top-0 left-6 h-full w-px bg-border lg:top-6 lg:left-0 lg:h-px lg:w-full"
           >
             <div
-              className="hidden h-full bg-primary transition-[width] duration-700 ease-out-expo lg:block"
+              className="hidden h-full bg-gold transition-[width] duration-700 ease-out-expo lg:block"
               style={{ width: `${progress}%` }}
             />
             <div
-              className="w-full bg-primary transition-[height] duration-700 ease-out-expo lg:hidden"
+              className="w-full bg-gold transition-[height] duration-700 ease-out-expo lg:hidden"
               style={{ height: `${progress}%` }}
             />
           </div>
 
-          <ol className="relative grid gap-10 lg:grid-cols-5 lg:gap-6">
+          <ol className="relative grid gap-9 lg:grid-cols-5 lg:gap-6">
             {processSteps.map((step, index) => {
               const reached = index <= active;
               return (
@@ -88,28 +95,28 @@ export function ProcessSection() {
                     onFocus={() => setActive(index)}
                     onClick={() => setActive(index)}
                     aria-pressed={index === active}
-                    className="group grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)] gap-6 text-left focus-visible:outline-hidden lg:block"
+                    className="group grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)] gap-5 text-left focus-visible:outline-hidden lg:block"
                   >
                     <span
                       className={cn(
-                        "flex size-10 items-center justify-center border font-display text-sm font-semibold transition-colors duration-500 group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2",
+                        "display flex size-12 items-center justify-center rounded-full border text-xl transition-colors duration-500 group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2",
                         reached
                           ? "border-primary bg-primary text-primary-foreground"
-                          : "border-border bg-surface text-muted-foreground",
+                          : "border-border bg-background text-muted-foreground",
                       )}
                     >
-                      0{index + 1}
+                      {index + 1}
                     </span>
                     <span className="block lg:mt-8 lg:pr-4">
                       <span
                         className={cn(
-                          "block font-display text-2xl font-semibold tracking-tight transition-colors duration-500 lg:text-3xl",
-                          index === active ? "text-brand" : "text-foreground",
+                          "display block text-3xl transition-colors duration-500 lg:text-4xl",
+                          index === active ? "text-brand italic" : "text-foreground",
                         )}
                       >
                         {step.title}
                       </span>
-                      <span className="mt-3 block leading-relaxed text-muted-foreground">
+                      <span className="mt-2 block leading-relaxed text-muted-foreground">
                         {step.text}
                       </span>
                     </span>
@@ -133,55 +140,68 @@ export function PriceTag({ price }: { price: Price }) {
   return (
     <div>
       <p className="eyebrow text-muted-foreground">{main ? "Starting from" : "Starting price"}</p>
-      <p className="mt-3 font-display text-[1.75rem] leading-none font-semibold tracking-tight whitespace-nowrap xl:text-4xl">
-        {main ?? "On request"}
-      </p>
+      <p className="display mt-2 text-5xl whitespace-nowrap sm:text-6xl">{main ?? "On request"}</p>
       {ugx && usd && <p className="mt-3 text-lg text-muted-foreground">or from {usd}</p>}
-      <p className="mt-4 leading-relaxed text-muted-foreground">
+      <p className="mt-3 leading-relaxed text-muted-foreground">
         {main ? price.note : "Tell us what you need and we'll send a quotation for your project."}
       </p>
     </div>
   );
 }
 
+/** Both starting prices side by side as a simple price list, with the way to a quotation. */
 export function PricingSection() {
-  const cards = [
-    { title: "Website Design", price: pricing.websites, hash: "websites" },
-    { title: "Professional Business Email", price: pricing.email, hash: "business-email" },
+  const rows = [
+    { title: "Website Design & Development", price: pricing.websites },
+    { title: "Professional Business Email", price: pricing.email },
   ];
   return (
-    <section id="pricing" className="bg-background">
-      <div className="shell py-24 lg:py-36">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:gap-16">
-          <div>
-            <SectionHeading
-              label="Pricing"
-              title="A professional digital presence is an investment."
-              intro="Every project is different, so we show starting prices rather than fixed packages. Your final price depends on your project requirements, and we'll confirm it in a custom quotation before any work begins."
-            />
-            <Reveal delay={120} className="mt-10">
-              <ArrowButton to="/contact">Request a Quote</ArrowButton>
-            </Reveal>
-          </div>
-
-          <div className="grid gap-6 sm:grid-cols-2">
-            {cards.map((card, index) => (
-              <Reveal key={card.title} delay={index * 120}>
-                <article className="flex h-full flex-col border border-border bg-card p-8 transition-[border-color,box-shadow] duration-500 hover:border-primary hover:shadow-lift">
-                  <h3 className="min-h-14 font-display text-xl font-semibold tracking-tight">{card.title}</h3>
-                  <div className="mt-10 border-t border-border pt-8">
-                    <PriceTag price={card.price} />
-                  </div>
-                  <div className="mt-auto pt-10">
-                    <ArrowButton to="/what-we-do" hash={card.hash} variant="outline" size="lg" className="h-12 px-5">
-                      What's included
-                    </ArrowButton>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+    <section id="pricing" className="bg-surface">
+      <div className="shell grid gap-12 py-20 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20 lg:py-32">
+        <div>
+          <SectionHeading
+            label="Pricing"
+            title={
+              <>
+                Clear from <em>the start.</em>
+              </>
+            }
+            intro="Starting prices, not fixed packages. Your final price depends on your project and is confirmed in a quotation before any work begins."
+          />
+          <Reveal delay={120} className="mt-9">
+            <ArrowButton to="/contact">Request a Quote</ArrowButton>
+          </Reveal>
         </div>
+
+        <ul className="self-center">
+          {rows.map((row, index) => {
+            const amount = formatUgx(row.price) ?? formatUsd(row.price);
+            return (
+              <li key={row.title} className="border-t border-foreground/20 last:border-b">
+                <Reveal delay={index * 100}>
+                  <div className="py-8">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-4">
+                      <h3 className="text-lg font-semibold">{row.title}</h3>
+                      <span
+                        aria-hidden="true"
+                        className="hidden min-w-6 flex-1 border-b border-dotted border-foreground/40 sm:block"
+                      />
+                      <p className="display text-4xl whitespace-nowrap sm:text-5xl">
+                        {amount && (
+                          <span className="eyebrow mr-3 align-middle text-muted-foreground">
+                            from
+                          </span>
+                        )}
+                        {amount ?? "On request"}
+                      </p>
+                    </div>
+                    {amount && <p className="mt-3 text-muted-foreground">{row.price.note}</p>}
+                  </div>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
